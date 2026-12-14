@@ -12,12 +12,11 @@
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="apple-touch-icon" href="logo.png">
 <style>
-:root{--bg:#e8e8ed;--bg-soft:#f5f5f7;--bg-card:#f5f5f7;--bg-elevated:#e8e8ed;--border:rgba(0,0,0,.08);--border-strong:rgba(0,0,0,.15);--accent:#0071e3;--accent-soft:#2997ff;--text:#1d1d1f;--text-soft:#6e6e73;--text-muted:#86868b;--success:#34c759;--danger:#ff3b30;--radius:18px;--shadow:0 4px 20px rgba(0,0,0,.08);--shadow-lg:0 12px 40px rgba(0,0,0,.12);--head-h:64px;--pad:clamp(20px,5vw,40px)}
+:root{--bg:#e8e8ed;--bg-soft:#f5f5f7;--bg-card:#f5f5f7;--bg-elevated:#e8e8ed;--border:rgba(0,0,0,.08);--border-strong:rgba(0,0,0,.15);--accent:#0071e3;--accent-soft:#2997ff;--text:#1d1d1f;--text-soft:#6e6e73;--text-muted:#86868b;--success:#34c759;--danger:#ff3b30;--radius:18px;--shadow:0 4px 20px rgba(0,0,0,.08);--shadow-lg:0 12px 40px rgba(0,0,0,.12);--pad:clamp(20px,5vw,40px)}
 [hidden]{display:none!important}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;font-size:14px;line-height:1.47;min-height:100vh}
 body.lock{overflow:hidden}
-.wrap{width:100%;max-width:800px;margin:0 auto;padding:0 var(--pad)}
 h1,h2,h3{font-weight:600}
 h1{font-size:1.5rem}
 h3{font-size:1rem;margin-bottom:12px}
@@ -29,40 +28,70 @@ h3{font-size:1rem;margin-bottom:12px}
 .btn.ghost{background:transparent;color:var(--text-soft);border:1px solid var(--border)}
 .btn.danger{background:rgba(255,59,48,.1);color:var(--danger);border:1px solid rgba(255,59,48,.3)}
 .btn.grande{width:100%;padding:12px;font-size:.9rem}
+.btn:disabled{opacity:.4;cursor:not-allowed}
 .btn-small{padding:6px 12px;font-size:.75rem;min-height:30px}
 .card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:20px}
 .form-group{margin-bottom:14px}
 .form-group label{display:block;font-size:.8rem;font-weight:600;color:var(--text-soft);margin-bottom:6px}
-.form-group input,.form-group select,.form-group textarea{width:100%;padding:10px 12px;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg);color:var(--text);font-family:inherit;font-size:.9rem;outline:none}
-.form-group input:focus{border-color:var(--accent)}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:10px 12px;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg);color:var(--text);font-family:inherit;font-size:.9rem;outline:none}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--accent)}
+.form-group textarea{resize:vertical;min-height:60px}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pass-wrap{position:relative}
+.pass-wrap input{padding-right:42px}
+.pass-eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1.1rem;color:var(--text-muted);padding:4px}
+.photo-btn{display:inline-flex;align-items:center;gap:8px;background:var(--bg);border:2px dashed var(--border-strong);color:var(--text-soft);padding:12px 18px;border-radius:12px;cursor:pointer;font-size:.9rem;font-weight:500;font-family:inherit;transition:all .3s}
+.photo-btn:hover{border-color:var(--accent);color:var(--accent)}
+.photo-counter{font-size:.8rem;color:var(--text-muted);margin-top:6px}
+.photo-hint{font-size:.75rem;color:var(--text-muted);margin-top:4px;font-style:italic}
+.photo-carousel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 0;margin-top:12px}
+.photo-carousel::-webkit-scrollbar{display:none}
+.photo-item{flex:0 0 auto;width:140px;position:relative;scroll-snap-align:start}
+.photo-item img{width:140px;height:140px;object-fit:cover;border-radius:12px;border:1px solid var(--border)}
+.photo-order{position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.photo-controls{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);display:flex;gap:4px}
+.photo-ctrl-btn{width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.75);color:#fff;border:0;cursor:pointer;font-size:.75rem;display:flex;align-items:center;justify-content:center}
+.photo-ctrl-btn:disabled{opacity:.3}
+.photo-remove{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:rgba(255,59,48,.9);color:#fff;border:0;cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+.photo-uploading{opacity:.6}
+.photo-spinner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.6);border-radius:12px;z-index:5}
+.photo-spinner::after{content:"";width:32px;height:32px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.upload-progress-bar{width:100%;height:4px;background:var(--border);border-radius:2px;margin-top:8px;overflow:hidden}
+.upload-progress-fill{height:100%;background:var(--accent);border-radius:2px;transition:width .3s}
+.upload-status{font-size:.8rem;color:var(--accent);margin-top:6px;font-weight:600;text-align:center}
+.list-item{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px}
+.list-thumb{width:50px;height:50px;border-radius:10px;overflow:hidden;flex-shrink:0;background:var(--bg)}
+.list-thumb img{width:100%;height:100%;object-fit:cover}
+.list-info{flex:1;min-width:0}
+.list-info h4{font-size:.9rem;font-weight:600;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list-info p{font-size:.8rem;color:var(--text-soft);margin:0}
+.list-actions{display:flex;gap:6px;flex-shrink:0}
 .status-msg{padding:10px 14px;border-radius:10px;margin-top:10px;font-size:.85rem}
 .status-msg.success{background:rgba(52,199,89,.1);color:var(--success)}
 .status-msg.error{background:rgba(255,59,48,.1);color:var(--danger)}
-.list-item{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.list-info h4{font-size:.9rem;font-weight:600;margin-bottom:2px}
-.list-info p{font-size:.8rem;color:var(--text-soft);margin:0}
-.list-actions{display:flex;gap:6px}
-
-/* Login */
+.tabs{display:flex;gap:8px;margin-bottom:20px;border-bottom:2px solid var(--border);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:10px 16px;background:transparent;border:none;border-bottom:3px solid transparent;color:var(--text-soft);font-size:.85rem;font-weight:600;cursor:pointer;white-space:nowrap;font-family:inherit}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.dep-header{padding:16px var(--pad);border-bottom:1px solid var(--border);background:var(--bg-soft);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.header-actions{display:flex;gap:8px;align-items:center}
+.toggle{position:relative;display:inline-block;width:44px;height:24px;flex-shrink:0}
+.toggle input{opacity:0;width:0;height:0}
+.toggle-slider{position:absolute;cursor:pointer;inset:0;background:var(--border-strong);border-radius:24px;transition:.3s}
+.toggle-slider::before{content:"";position:absolute;height:18px;width:18px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.3s}
+.toggle input:checked + .toggle-slider{background:var(--accent)}
+.toggle input:checked + .toggle-slider::before{transform:translateX(20px)}
 .login-screen{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;z-index:100}
 .login-box{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:30px;width:100%;max-width:360px;text-align:center;box-shadow:var(--shadow-lg)}
 .login-box img{width:80px;height:80px;border-radius:18px;margin-bottom:20px;object-fit:cover}
 .login-box h2{font-size:1.4rem;margin-bottom:8px}
 .login-box p{color:var(--text-soft);font-size:.9rem;margin-bottom:24px}
-.login-box input{width:100%;padding:12px;border:1px solid var(--border-strong);border-radius:10px;margin-bottom:12px;font-size:1rem}
+.login-box input{width:100%;padding:12px;border:1px solid var(--border-strong);border-radius:10px;margin-bottom:12px;font-size:1rem;background:var(--bg);color:var(--text);font-family:inherit;outline:none}
+.login-box input:focus{border-color:var(--accent)}
 .forgot-link{display:block;margin-top:16px;font-size:.8rem;color:var(--accent);text-decoration:none}
-
-/* Header */
-.dep-header{padding:16px var(--pad);border-bottom:1px solid var(--border);background:var(--bg-soft);display:flex;justify-content:space-between;align-items:center}
-
-/* Toast */
-.global-toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:500;background:var(--bg-card);border:1px solid var(--border-strong);color:var(--text);padding:12px 20px;border-radius:12px;font-size:.85rem;font-weight:500;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:8px;animation:toastIn .3s}
-.global-toast.success{border-color:var(--success)}
-.global-toast.error{border-color:var(--danger)}
-@keyframes toastIn{from{transform:translate(-50%,-20px);opacity:0}}
-
-/* Modal */
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:200;opacity:0;pointer-events:none;transition:opacity .3s}
 .modal-overlay.show{opacity:1;pointer-events:auto}
 .modal{background:var(--bg-card);border-radius:16px;padding:24px;max-width:400px;width:90%;text-align:center}
@@ -70,94 +99,155 @@ h3{font-size:1rem;margin-bottom:12px}
 .modal p{color:var(--text-soft);font-size:.9rem;margin-bottom:20px}
 .modal-actions{display:flex;gap:10px;justify-content:center}
 .modal-actions .btn{flex:1}
+.global-toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:500;background:var(--bg-card);border:1px solid var(--border-strong);color:var(--text);padding:12px 20px;border-radius:12px;font-size:.85rem;font-weight:500;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:8px;animation:toastIn .3s}
+.global-toast.success{border-color:var(--success)}
+.global-toast.error{border-color:var(--danger)}
+@keyframes toastIn{from{transform:translate(-50%,-20px);opacity:0}}
 </style>
 </head>
 <body>
 
-<!-- Pantalla de Login de Usuario -->
-<div class="login-screen" id="login-screen">
+<!-- 1. PANTALLA DE INSTALACIÓN (primero) -->
+<div class="login-screen" id="install-screen">
+  <div class="login-box">
+    <img src="logo.png" alt="ZulRi">
+    <h2>ZulRi Dependiente</h2>
+    <p>Instala la aplicación en tu teléfono para comenzar</p>
+    <button class="btn oro grande" id="install-btn" disabled>⏳ Preparando instalación…</button>
+    <p class="muted" style="font-size:.8rem;margin-top:16px" id="install-hint">Toca el botón para instalar.</p>
+  </div>
+</div>
+
+<!-- 2. PANTALLA DE TOKEN (después de instalar) -->
+<div class="login-screen" id="token-screen" hidden>
+  <div class="login-box">
+    <img src="logo.png" alt="ZulRi">
+    <h2>Configuración Inicial</h2>
+    <p>Pídele al administrador el token de GitHub y pégalo aquí.</p>
+    <div class="pass-wrap">
+      <input type="password" id="token-input" placeholder="Token de GitHub (ghp_...)">
+      <button class="pass-eye" id="token-eye">👁</button>
+    </div>
+    <button class="btn oro grande" id="btn-save-token" style="margin-top:12px">Guardar Token</button>
+    <div id="token-status" class="status-msg" hidden></div>
+  </div>
+</div>
+
+<!-- 3. PANTALLA DE LOGIN (después del token) -->
+<div class="login-screen" id="login-screen" hidden>
   <div class="login-box">
     <img src="logo.png" alt="ZulRi">
     <h2>Panel Dependiente</h2>
     <p>Ingresa tus credenciales</p>
     <input type="text" id="login-user" placeholder="Usuario" autocomplete="off">
-    <input type="password" id="login-pass" placeholder="Contraseña">
-    <button class="btn oro grande" id="btn-login">Entrar</button>
+    <div class="pass-wrap">
+      <input type="password" id="login-pass" placeholder="Contraseña">
+      <button class="pass-eye" id="login-eye">👁</button>
+    </div>
+    <button class="btn oro grande" id="btn-login" style="margin-top:12px">Entrar</button>
     <a href="https://wa.me/5353745048?text=Hola,%20soy%20dependiente%20y%20olvid%C3%A9%20mi%20contrase%C3%B1a%20del%20panel" target="_blank" class="forgot-link">¿Olvidaste tu contraseña?</a>
     <div id="login-status" class="status-msg" hidden></div>
   </div>
 </div>
 
-<!-- Pantalla de Token (primera vez) -->
-<div class="login-screen" id="token-screen" hidden>
-  <div class="login-box">
-    <img src="logo.png" alt="ZulRi">
-    <h2>Configuración Inicial</h2>
-    <p style="margin-bottom:16px">Necesitas el token de GitHub para guardar cambios. Pídeselo al administrador.</p>
-    <input type="password" id="dep-token-input" placeholder="Token de GitHub (ghp_...)">
-    <button class="btn oro grande" id="btn-save-token">Guardar Token</button>
-    <div id="token-status" class="status-msg" hidden></div>
-  </div>
-</div>
-
-<!-- Pantalla de Usuario Eliminado -->
+<!-- 4. PANTALLA DE USUARIO ELIMINADO -->
 <div class="login-screen" id="banned-screen" hidden>
   <div class="login-box">
     <div style="font-size:3rem;margin-bottom:10px">🚫</div>
     <h2>Sesión Cerrada</h2>
     <p>Tu usuario ha sido eliminado del sistema. Contacta al administrador.</p>
-    <button class="btn ghost grande" id="btn-logout-banned" style="margin-top:16px">Volver al inicio</button>
+    <button class="btn ghost grande" id="btn-back-login" style="margin-top:16px">Volver al inicio</button>
   </div>
 </div>
 
-<!-- App Principal -->
+<!-- 5. APP PRINCIPAL -->
 <div id="app-content" hidden>
   <header class="dep-header">
     <div>
       <h1>⚙️ ZulRi Dependiente</h1>
       <p class="muted" style="font-size:.8rem">Sesión: <span id="session-name">...</span></p>
     </div>
+    <div class="header-actions">
+      <label class="toggle" title="Modo oscuro"><input type="checkbox" id="dark-toggle"><span class="toggle-slider"></span></label>
+      <button class="btn danger btn-small" id="btn-logout">Cerrar sesión</button>
+    </div>
   </header>
 
-  <main class="wrap" style="padding-top:20px">
-    <div class="card">
-      <h3 id="form-title">➕ Agregar Producto</h3>
-      <input type="hidden" id="edit-id">
-      <div class="form-group"><label>Nombre *</label><input type="text" id="p-name"></div>
-      <div class="form-row">
-        <div class="form-group"><label>Precio (USD) *</label><input type="number" id="p-price" step="0.01"></div>
-        <div class="form-group"><label>Precio Anterior</label><input type="number" id="p-old-price" step="0.01"></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label>Categoría *</label>
-          <select id="p-cat">
-            <option value="">Selecciona...</option>
-            <option>Climatización</option><option>Cocina</option><option>Refrigeración</option>
-            <option>Lavado</option><option>TV</option><option>Energía</option>
-          </select>
-        </div>
-        <div class="form-group"><label>Disponible</label>
-          <select id="p-avail"><option value="true">Sí</option><option value="false">No (Agotado)</option></select>
-        </div>
-      </div>
-      <div class="form-group"><label>Descripción</label><textarea id="p-desc" rows="2"></textarea></div>
-      <div style="display:flex;gap:10px">
-        <button class="btn oro grande" id="btn-save-prod">💾 Guardar</button>
-        <button class="btn ghost" id="btn-cancel-edit" hidden>Cancelar</button>
-      </div>
-      <div id="prod-status"></div>
+  <main style="padding:20px var(--pad);max-width:800px;margin:0 auto">
+    <div class="tabs">
+      <button class="tab active" data-tab="add">➕ Agregar</button>
+      <button class="tab" data-tab="edit">✏️ Editar</button>
     </div>
 
-    <h3 style="margin-bottom:10px">Lista de Productos</h3>
-    <div id="product-list"><p class="muted">Cargando...</p></div>
+    <!-- AGREGAR -->
+    <div id="tab-add" class="tab-content active">
+      <div class="card">
+        <h3>➕ Agregar Producto</h3>
+        <div class="form-group"><label>Nombre *</label><input type="text" id="add-name"></div>
+        <div class="form-row">
+          <div class="form-group"><label>Precio (USD) *</label><input type="number" id="add-price" step="0.01"></div>
+          <div class="form-group"><label>Precio Anterior</label><input type="number" id="add-old-price" step="0.01"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Categoría *</label><select id="add-cat"><option value="">...</option><option>Climatización</option><option>Cocina</option><option>Refrigeración</option><option>Lavado</option><option>TV</option><option>Energía</option></select></div>
+          <div class="form-group"><label>Disponible</label><select id="add-avail"><option value="true">Sí</option><option value="false">No</option></select></div>
+        </div>
+        <div class="form-group"><label>Descripción</label><textarea id="add-desc" rows="2"></textarea></div>
+        <div class="form-group">
+          <label>Fotos (hasta 5)</label>
+          <input type="file" id="add-image" accept="image/*" multiple hidden>
+          <label for="add-image" class="photo-btn">📷 Agregar fotos</label>
+          <div class="photo-hint">Usa ↑↓ para reordenar.</div>
+          <div class="photo-counter" id="add-photo-counter"></div>
+          <div class="photo-carousel" id="add-photo-carousel"></div>
+        </div>
+        <button class="btn oro grande" id="add-save">💾 Guardar Producto</button>
+        <div id="add-status"></div>
+      </div>
+    </div>
+
+    <!-- EDITAR -->
+    <div id="tab-edit" class="tab-content">
+      <div id="edit-list-view">
+        <h3>📦 Selecciona un producto</h3>
+        <div id="edit-product-list"><p class="muted">Cargando...</p></div>
+      </div>
+      <div id="edit-form-view" hidden>
+        <button class="btn ghost" id="edit-back" style="margin-bottom:14px">← Volver</button>
+        <div class="card">
+          <h3>✏️ Editando: <span id="edit-label"></span></h3>
+          <input type="hidden" id="edit-id">
+          <div class="form-group"><label>Nombre *</label><input type="text" id="edit-name"></div>
+          <div class="form-row">
+            <div class="form-group"><label>Precio (USD) *</label><input type="number" id="edit-price" step="0.01"></div>
+            <div class="form-group"><label>Precio Anterior</label><input type="number" id="edit-old-price" step="0.01"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Categoría *</label><select id="edit-cat"><option value="">...</option><option>Climatización</option><option>Cocina</option><option>Refrigeración</option><option>Lavado</option><option>TV</option><option>Energía</option></select></div>
+            <div class="form-group"><label>Disponible</label><select id="edit-avail"><option value="true">Sí</option><option value="false">No</option></select></div>
+          </div>
+          <div class="form-group"><label>Descripción</label><textarea id="edit-desc" rows="2"></textarea></div>
+          <div class="form-group">
+            <label>Fotos (hasta 5)</label>
+            <input type="file" id="edit-image" accept="image/*" multiple hidden>
+            <label for="edit-image" class="photo-btn">📷 Agregar más fotos</label>
+            <div class="photo-hint">Usa ↑↓ para reordenar.</div>
+            <div class="photo-counter" id="edit-photo-counter"></div>
+            <div class="photo-carousel" id="edit-photo-carousel"></div>
+          </div>
+          <button class="btn oro grande" id="edit-save">💾 Guardar Cambios</button>
+          <div id="edit-status"></div>
+        </div>
+      </div>
+    </div>
   </main>
 </div>
 
-<!-- Modal Eliminar -->
+<!-- Modal -->
 <div class="modal-overlay" id="delete-modal">
   <div class="modal">
     <h3>¿Eliminar producto?</h3>
-    <p id="delete-modal-text">Esta acción no se puede deshacer.</p>
+    <p id="modal-text">No se puede deshacer.</p>
     <div class="modal-actions">
       <button class="btn ghost" id="modal-cancel">Cancelar</button>
       <button class="btn danger" id="modal-confirm">Eliminar</button>
@@ -166,137 +256,204 @@ h3{font-size:1rem;margin-bottom:12px}
 </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', async () => {
+document.addEventListener('DOMContentLoaded', function() {
+  'use strict';
   const CONFIG = { user: 'ZulRi-04', repo: 'zulri-supermarket', branch: 'main' };
+  const MAX_PHOTOS = 5;
+  let products = [];
+  let addPhotos = [], editPhotos = [];
   let depToken = localStorage.getItem('dep_github_token') || '';
   let currentUser = localStorage.getItem('dep_session') || null;
-  let products = [];
   let pendingDelete = null;
+  let editFormOpen = false;
 
   const $ = id => document.getElementById(id);
-  const notify = (msg, type='success') => {
-    const t = document.createElement('div');
-    t.className = 'global-toast ' + type;
-    t.innerHTML = '<span>' + (type==='success'?'✓':'⚠') + '</span><span>' + msg + '</span>';
-    document.body.appendChild(t);
-    setTimeout(() => t.remove(), 3000);
-  };
 
-  async function sha256(message) {
-    const msgBuffer = new TextEncoder().encode(message);
-    const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
-    return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+  // === MODO OSCURO ===
+  const savedDark = localStorage.getItem('zulri_dark_mode') === 'true';
+  if (savedDark) applyDark(true);
+  $('dark-toggle').checked = savedDark;
+
+  function applyDark(isDark) {
+    const r = document.documentElement;
+    if (isDark) {
+      r.style.setProperty('--bg','#0a0e1a'); r.style.setProperty('--bg-soft','#0f1525');
+      r.style.setProperty('--bg-card','#141c2e'); r.style.setProperty('--bg-elevated','#1a2440');
+      r.style.setProperty('--text','#f1f5f9'); r.style.setProperty('--text-soft','#cbd5e1');
+      r.style.setProperty('--text-muted','#94a3b8'); r.style.setProperty('--border','rgba(148,163,184,.12)');
+      r.style.setProperty('--border-strong','rgba(148,163,184,.22)');
+    } else {
+      r.style.setProperty('--bg','#e8e8ed'); r.style.setProperty('--bg-soft','#f5f5f7');
+      r.style.setProperty('--bg-card','#f5f5f7'); r.style.setProperty('--bg-elevated','#e8e8ed');
+      r.style.setProperty('--text','#1d1d1f'); r.style.setProperty('--text-soft','#6e6e73');
+      r.style.setProperty('--text-muted','#86868b'); r.style.setProperty('--border','rgba(0,0,0,.08)');
+      r.style.setProperty('--border-strong','rgba(0,0,0,.15)');
+    }
+  }
+
+  $('dark-toggle').addEventListener('change', () => {
+    const d = $('dark-toggle').checked;
+    localStorage.setItem('zulri_dark_mode', d?'true':'false');
+    applyDark(d);
+  });
+
+  // === OJITO CONTRASEÑA ===
+  function setupEye(inputId, eyeId) {
+    const inp = $(inputId), eye = $(eyeId);
+    if (!inp || !eye) return;
+    eye.addEventListener('click', () => {
+      if (inp.type === 'password') { inp.type = 'text'; eye.textContent = '🙈'; }
+      else { inp.type = 'password'; eye.textContent = '👁'; }
+    });
+  }
+  setupEye('token-input', 'token-eye');
+  setupEye('login-pass', 'login-eye');
+
+  // === UTILS ===
+  function notify(msg, type) {
+    const t = document.createElement('div');
+    t.className = 'global-toast ' + (type||'success');
+    t.innerHTML = '<span>'+(type==='error'?'⚠':'✓')+'</span><span>'+msg+'</span>';
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 3500);
+  }
+
+  function showStatus(el, msg, type) {
+    if (!el) return;
+    el.className = 'status-msg ' + type;
+    el.textContent = msg;
+    el.hidden = false;
+    setTimeout(() => { el.textContent=''; el.className=''; el.hidden=true; }, 5000);
+  }
+
+  async function sha256(msg) {
+    const buf = new TextEncoder().encode(msg);
+    const hash = await crypto.subtle.digest('SHA-256', buf);
+    return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2,'0')).join('');
   }
 
   async function apiGet(path) {
-    const res = await fetch('https://api.github.com/repos/' + CONFIG.user + '/' + CONFIG.repo + '/contents/' + path + '?ref=' + CONFIG.branch + '&t=' + Date.now(), { headers: { 'Authorization': 'token ' + depToken } });
+    const res = await fetch('https://api.github.com/repos/'+CONFIG.user+'/'+CONFIG.repo+'/contents/'+path+'?ref='+CONFIG.branch+'&t='+Date.now(), {headers:{'Authorization':'token '+depToken}});
     if (res.status === 404) return null;
-    if (!res.ok) throw new Error('API Error ' + res.status);
+    if (!res.ok) throw new Error('API '+res.status);
     const data = await res.json();
     return JSON.parse(decodeURIComponent(escape(atob(data.content))));
   }
 
   async function apiPut(path, content, message) {
     let sha = null;
-    const existing = await fetch('https://api.github.com/repos/' + CONFIG.user + '/' + CONFIG.repo + '/contents/' + path + '?ref=' + CONFIG.branch, { headers: { 'Authorization': 'token ' + depToken } });
-    if (existing.ok) sha = (await existing.json()).sha;
-    const body = { message: message, content: btoa(unescape(encodeURIComponent(JSON.stringify(content, null, 2)))), branch: CONFIG.branch };
+    const ex = await fetch('https://api.github.com/repos/'+CONFIG.user+'/'+CONFIG.repo+'/contents/'+path+'?ref='+CONFIG.branch, {headers:{'Authorization':'token '+depToken}});
+    if (ex.ok) sha = (await ex.json()).sha;
+    const body = {message, content:btoa(unescape(encodeURIComponent(JSON.stringify(content,null,2)))), branch:CONFIG.branch};
     if (sha) body.sha = sha;
-    const res = await fetch('https://api.github.com/repos/' + CONFIG.user + '/' + CONFIG.repo + '/contents/' + path, {
-      method: 'PUT', headers: { 'Authorization': 'token ' + depToken, 'Content-Type': 'application/json' }, body: JSON.stringify(body)
-    });
-    if (!res.ok) throw new Error('Save failed ' + res.status);
+    const res = await fetch('https://api.github.com/repos/'+CONFIG.user+'/'+CONFIG.repo+'/contents/'+path, {method:'PUT',headers:{'Authorization':'token '+depToken,'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if (!res.ok) throw new Error('Save failed');
+  }
+
+  async function uploadImage(dataUrl, filename) {
+    const base64 = dataUrl.split(',')[1];
+    const path = 'images/'+filename;
+    let sha = null;
+    const gr = await fetch('https://api.github.com/repos/'+CONFIG.user+'/'+CONFIG.repo+'/contents/'+path+'?ref='+CONFIG.branch+'&t='+Date.now(), {headers:{'Authorization':'token '+depToken}});
+    if (gr.ok) sha = (await gr.json()).sha;
+    const body = {message:'Subir foto '+filename, content:base64, branch:CONFIG.branch};
+    if (sha) body.sha = sha;
+    const pr = await fetch('https://api.github.com/repos/'+CONFIG.user+'/'+CONFIG.repo+'/contents/'+path, {method:'PUT',headers:{'Authorization':'token '+depToken,'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if (!pr.ok) throw new Error('No se pudo subir');
+    return 'https://raw.githubusercontent.com/'+CONFIG.user+'/'+CONFIG.repo+'/'+CONFIG.branch+'/'+path;
+  }
+
+  async function deleteImage(url) {
+    if (!url || !url.includes('raw.githubusercontent.com')) return;
+    const path = url.replace('https://raw.githubusercontent.com/'+CONFIG.user+'/'+CONFIG.repo+'/'+CONFIG.branch+'/','');
+    const gr = await fetch('https://api.github.com/repos/'+CONFIG.user+'/'+CONFIG.repo+'/contents/'+path+'?ref='+CONFIG.branch+'&t='+Date.now(), {headers:{'Authorization':'token '+depToken}});
+    if (!gr.ok) return;
+    const sha = (await gr.json()).sha;
+    await fetch('https://api.github.com/repos/'+CONFIG.user+'/'+CONFIG.repo+'/contents/'+path, {method:'DELETE',headers:{'Authorization':'token '+depToken,'Content-Type':'application/json'},body:JSON.stringify({message:'Eliminar foto',sha,branch:CONFIG.branch})});
   }
 
   async function addLog(action, details) {
     try {
-      let logs = await apiGet('data/logs.json') || [];
-      logs.unshift({
-        id: Date.now(),
-        date: new Date().toLocaleString('es-CU'),
-        user: currentUser || 'Desconocido',
-        action: action,
-        details: details
-      });
-      if (logs.length > 100) logs = logs.slice(0, 100);
-      await apiPut('data/logs.json', logs, 'Log: ' + action);
-    } catch (e) { console.error('Log error', e); }
+      let l = await apiGet('data/logs.json') || [];
+      l.unshift({id:Date.now(), date:new Date().toLocaleString('es-CU'), user:currentUser||'Dependiente', action, details});
+      if (l.length > 100) l = l.slice(0,100);
+      await apiPut('data/logs.json', l, 'Log: '+action);
+    } catch(e) { console.error(e); }
   }
 
-  // === FLUJO DE INICIO ===
-  async function startApp() {
+  // === FLUJO: INSTALAR → TOKEN → LOGIN → APP ===
+  const isInstalled = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+
+  async function startFlow() {
+    if (!isInstalled) {
+      $('install-screen').hidden = false;
+      return;
+    }
+    $('install-screen').hidden = true;
+
     if (!depToken) {
-      $('login-screen').hidden = true;
       $('token-screen').hidden = false;
       return;
     }
 
-    // Verificar token válido
-    const tokenRes = await fetch('https://api.github.com/user', { headers: { 'Authorization': 'token ' + depToken } });
-    if (!tokenRes.ok) {
+    // Validar token
+    const tr = await fetch('https://api.github.com/user', {headers:{'Authorization':'token '+depToken}});
+    if (!tr.ok) {
       localStorage.removeItem('dep_github_token');
       depToken = '';
-      $('login-screen').hidden = true;
       $('token-screen').hidden = false;
       return;
     }
+    $('token-screen').hidden = true;
 
     if (!currentUser) {
       $('login-screen').hidden = false;
-      $('token-screen').hidden = true;
       return;
     }
 
-    // Verificar si el usuario sigue existiendo
+    // Verificar usuario sigue existiendo
     try {
       const users = await apiGet('data/users.json') || [];
-      const userExists = users.find(u => u.username === currentUser);
-      if (!userExists) {
+      const exists = users.find(u => u.username === currentUser);
+      if (!exists) {
         localStorage.removeItem('dep_session');
         currentUser = null;
-        $('login-screen').hidden = true;
         $('banned-screen').hidden = false;
         return;
       }
-      // Sesión válida
       $('login-screen').hidden = true;
-      $('token-screen').hidden = true;
       $('app-content').hidden = false;
       $('session-name').textContent = currentUser;
       await loadProducts();
-    } catch (e) {
-      notify('Error de conexión', 'error');
-    }
+    } catch(e) { notify('Error de conexión','error'); }
   }
 
-  // Guardar Token
+  // Guardar token
   $('btn-save-token').addEventListener('click', async () => {
-    const token = $('dep-token-input').value.trim();
-    if (!token) return notify('Escribe el token', 'error');
-    const res = await fetch('https://api.github.com/user', { headers: { 'Authorization': 'token ' + token } });
-    if (res.ok) {
-      depToken = token;
-      localStorage.setItem('dep_github_token', token);
+    const t = $('token-input').value.trim();
+    if (!t) return showStatus($('token-status'),'Escribe el token','error');
+    const r = await fetch('https://api.github.com/user', {headers:{'Authorization':'token '+t}});
+    if (r.ok) {
+      depToken = t;
+      localStorage.setItem('dep_github_token', t);
       notify('Token guardado');
       $('token-screen').hidden = true;
       $('login-screen').hidden = false;
     } else {
-      notify('Token inválido', 'error');
+      showStatus($('token-status'),'Token inválido','error');
     }
   });
 
-  // Login de usuario
+  // Login
   $('btn-login').addEventListener('click', async () => {
     const user = $('login-user').value.trim().toLowerCase();
     const pass = $('login-pass').value;
-    if (!user || !pass) return notify('Completa los campos', 'error');
-
+    if (!user || !pass) return showStatus($('login-status'),'Completa los campos','error');
     try {
       const users = await apiGet('data/users.json') || [];
-      const hashedPass = await sha256(pass);
-      const validUser = users.find(u => u.username === user && u.password === hashedPass);
-
-      if (validUser) {
+      const hash = await sha256(pass);
+      const valid = users.find(u => u.username === user && u.password === hash);
+      if (valid) {
         currentUser = user;
         localStorage.setItem('dep_session', user);
         $('login-screen').hidden = true;
@@ -305,110 +462,191 @@ document.addEventListener('DOMContentLoaded', async () => {
         notify('Bienvenido, ' + user);
         await loadProducts();
       } else {
-        const status = $('login-status');
-        status.textContent = 'Usuario o contraseña incorrectos';
-        status.className = 'status-msg error';
-        status.hidden = false;
+        showStatus($('login-status'),'Usuario o contraseña incorrectos','error');
       }
-    } catch (e) {
-      notify('Error de conexión', 'error');
-    }
+    } catch(e) { showStatus($('login-status'),'Error de conexión','error'); }
   });
 
-  $('btn-logout-banned').addEventListener('click', () => {
+  // Cerrar sesión
+  $('btn-logout').addEventListener('click', () => {
+    localStorage.removeItem('dep_session');
+    currentUser = null;
+    $('app-content').hidden = true;
+    $('login-screen').hidden = false;
+    $('login-user').value = '';
+    $('login-pass').value = '';
+    notify('Sesión cerrada');
+  });
+
+  // Volver desde banned
+  $('btn-back-login').addEventListener('click', () => {
     $('banned-screen').hidden = true;
     $('login-screen').hidden = false;
   });
 
+  // === TABS ===
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      tab.classList.add('active');
+      $('tab-'+tab.dataset.tab).classList.add('active');
+      if (tab.dataset.tab==='edit') renderEditList();
+      if (editFormOpen) closeEditForm();
+    });
+  });
+
+  // === FOTOS ===
+  function renderPhotos(arr, carousel, counter, saveBtn) {
+    counter.textContent = arr.length+' / '+MAX_PHOTOS+' fotos';
+    const pending = arr.filter(p=>p.startsWith('data:')).length;
+    let html = arr.map((url,i) => {
+      const up = url.startsWith('data:');
+      return '<div class="photo-item'+(up?' photo-uploading':'')+'"><span class="photo-order">'+(i+1)+'</span><img src="'+url+'"><div class="photo-controls"><button class="photo-ctrl-btn" data-up="'+i+'" '+(i===0?'disabled':'')+'>↑</button><button class="photo-ctrl-btn" data-down="'+i+'" '+(i===arr.length-1?'disabled':'')+'>↓</button></div><button class="photo-remove" data-rm="'+i+'">✕</button>'+(up?'<div class="photo-spinner"></div>':'')+'</div>';
+    }).join('');
+    if (pending > 0) {
+      const pct = Math.round(((arr.length-pending)/arr.length)*100);
+      html += '<div class="upload-progress-bar"><div class="upload-progress-fill" style="width:'+pct+'%"></div></div>';
+      html += '<div class="upload-status">Subiendo '+(arr.length-pending)+' de '+arr.length+' ('+pct+'%)</div>';
+    }
+    carousel.innerHTML = html;
+    if (saveBtn) saveBtn.disabled = pending > 0;
+  }
+
+  function bindPhotoEvents(arr, carousel, renderFn) {
+    carousel.querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', async () => {
+      const i = parseInt(b.dataset.rm); const url = arr[i];
+      arr.splice(i,1); renderFn();
+      if (url && url.includes('raw.githubusercontent.com')) { try { await deleteImage(url); notify('Foto eliminada'); } catch(e){} }
+    }));
+    carousel.querySelectorAll('[data-up]').forEach(b => b.addEventListener('click', () => { const i=parseInt(b.dataset.up); if(i>0){const t=arr[i-1];arr[i-1]=arr[i];arr[i]=t;renderFn();} }));
+    carousel.querySelectorAll('[data-down]').forEach(b => b.addEventListener('click', () => { const i=parseInt(b.dataset.down); if(i<arr.length-1){const t=arr[i+1];arr[i+1]=arr[i];arr[i]=t;renderFn();} }));
+  }
+
+  function renderAddPhotos() { renderPhotos(addPhotos,$('add-photo-carousel'),$('add-photo-counter'),$('add-save')); bindPhotoEvents(addPhotos,$('add-photo-carousel'),renderAddPhotos); }
+  function renderEditPhotos() { renderPhotos(editPhotos,$('edit-photo-carousel'),$('edit-photo-counter'),$('edit-save')); bindPhotoEvents(editPhotos,$('edit-photo-carousel'),renderEditPhotos); }
+
+  $('add-image').addEventListener('change', e => {
+    const files = Array.from(e.target.files); const rem = MAX_PHOTOS - addPhotos.length;
+    files.slice(0,rem).forEach(file => {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const idx = addPhotos.length; addPhotos[idx] = ev.target.result; renderAddPhotos();
+        uploadImage(ev.target.result,'prod-'+Date.now()+'-'+idx+'.jpg').then(url => { addPhotos[idx]=url; renderAddPhotos(); if(!addPhotos.some(p=>p.startsWith('data:'))) notify('✓ Fotos subidas'); }).catch(err => { notify('Error: '+err.message,'error'); addPhotos.splice(idx,1); renderAddPhotos(); });
+      };
+      reader.readAsDataURL(file);
+    });
+    e.target.value = '';
+  });
+
+  $('edit-image').addEventListener('change', e => {
+    const files = Array.from(e.target.files); const rem = MAX_PHOTOS - editPhotos.length;
+    files.slice(0,rem).forEach(file => {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const idx = editPhotos.length; editPhotos[idx] = ev.target.result; renderEditPhotos();
+        uploadImage(ev.target.result,'prod-'+Date.now()+'-'+idx+'.jpg').then(url => { editPhotos[idx]=url; renderEditPhotos(); if(!editPhotos.some(p=>p.startsWith('data:'))) notify('✓ Fotos subidas'); }).catch(err => { notify('Error: '+err.message,'error'); editPhotos.splice(idx,1); renderEditPhotos(); });
+      };
+      reader.readAsDataURL(file);
+    });
+    e.target.value = '';
+  });
+
   // === PRODUCTOS ===
   async function loadProducts() {
-    try {
-      products = await apiGet('data/products.json');
-      if (!products) products = { tienda: {}, productos: [] };
-      renderProducts();
-    } catch (e) { notify('Error cargando productos', 'error'); }
+    try { products = await apiGet('data/products.json'); if(!products) products={productos:[]}; notify('Catálogo cargado'); } catch(e) { notify('Error cargando','error'); }
   }
 
-  function renderProducts() {
-    const list = $('product-list');
-    if (!products.productos || !products.productos.length) { list.innerHTML = '<p class="muted">Sin productos</p>'; return; }
-    list.innerHTML = products.productos.map((p, i) => '<div class="list-item"><div class="list-info"><h4>' + p.nombre + '</h4><p>' + p.precio + ' USD · ' + p.categoria + '</p></div><div class="list-actions"><button class="btn azul btn-small" data-edit="' + i + '">✏️</button><button class="btn danger btn-small" data-del="' + i + '">🗑</button></div></div>').join('');
-    list.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => editProd(parseInt(b.dataset.edit))));
-    list.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => askDeleteProd(parseInt(b.dataset.del))));
+  async function saveProducts(msg) {
+    await apiPut('data/products.json', products, msg);
+    await addLog(msg, products.productos.length+' productos');
   }
 
-  function editProd(i) {
-    const p = products.productos[i];
-    $('edit-id').value = i;
-    $('p-name').value = p.nombre; $('p-price').value = p.precio;
-    $('p-old-price').value = p.precio_anterior || ''; $('p-cat').value = p.categoria;
-    $('p-avail').value = p.disponible.toString(); $('p-desc').value = p.descripcion || '';
-    $('form-title').textContent = '✏️ Editando: ' + p.nombre;
-    $('btn-cancel-edit').hidden = false;
-    window.scrollTo(0, 0);
+  $('add-save').addEventListener('click', async () => {
+    if (addPhotos.some(p=>p.startsWith('data:'))) return notify('Espera las fotos','error');
+    const name=$('add-name').value.trim(), price=parseFloat($('add-price').value), cat=$('add-cat').value;
+    if (!name||!price||!cat) return showStatus($('add-status'),'Faltan datos','error');
+    products.productos.push({id:'prod-'+Date.now(), nombre:name, precio:price, precio_anterior:parseFloat($('add-old-price').value)||null, categoria:cat, disponible:$('add-avail').value==='true', descripcion:$('add-desc').value.trim(), fotos:[...addPhotos], foto:addPhotos[0]||'', destacado:false});
+    await saveProducts('Dependiente creó: '+name);
+    notify('✓ "'+name+'" agregado');
+    $('add-name').value='';$('add-price').value='';$('add-old-price').value='';$('add-cat').value='';$('add-desc').value='';
+    addPhotos=[]; renderAddPhotos();
+  });
+
+  function renderEditList() {
+    const list=$('edit-product-list');
+    if(!products.productos.length){list.innerHTML='<p class="muted">Sin productos</p>';return;}
+    list.innerHTML=products.productos.map((p,i)=>{const ph=Array.isArray(p.fotos)&&p.fotos.length?p.fotos[0]:(p.foto||'');return '<div class="list-item"><div class="list-thumb">'+(ph?'<img src="'+ph+'">':'')+'</div><div class="list-info"><h4>'+p.nombre+'</h4><p>'+p.precio+' USD · '+p.categoria+'</p></div><div class="list-actions"><button class="btn azul btn-small" data-edit="'+i+'">✏️</button><button class="btn danger btn-small" data-del="'+i+'">🗑</button></div></div>';}).join('');
+    list.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>openEditForm(parseInt(b.dataset.edit))));
+    list.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{pendingDelete=parseInt(b.dataset.del);$('modal-text').textContent='Se eliminará "'+products.productos[pendingDelete].nombre+'".';$('delete-modal').classList.add('show');}));
   }
 
-  function askDeleteProd(i) {
-    pendingDelete = i;
-    $('delete-modal-text').textContent = 'Se eliminará "' + products.productos[i].nombre + '".';
-    $('delete-modal').classList.add('show');
+  function openEditForm(i) {
+    const p=products.productos[i];
+    $('edit-id').value=i; $('edit-label').textContent=p.nombre;
+    $('edit-name').value=p.nombre; $('edit-price').value=p.precio;
+    $('edit-old-price').value=p.precio_anterior||''; $('edit-cat').value=p.categoria;
+    $('edit-avail').value=p.disponible.toString(); $('edit-desc').value=p.descripcion||'';
+    editPhotos=Array.isArray(p.fotos)?[...p.fotos]:(p.foto?[p.foto]:[]);
+    renderEditPhotos();
+    $('edit-list-view').hidden=true; $('edit-form-view').hidden=false;
+    editFormOpen=true; history.pushState({editForm:true},''); window.scrollTo(0,0);
   }
 
-  $('modal-cancel').addEventListener('click', () => $('delete-modal').classList.remove('show'));
-  $('delete-modal').addEventListener('click', e => { if (e.target === $('delete-modal')) $('delete-modal').classList.remove('show'); });
+  function closeEditForm() { $('edit-form-view').hidden=true; $('edit-list-view').hidden=false; editPhotos=[]; editFormOpen=false; }
+
+  $('edit-back').addEventListener('click',()=>{closeEditForm();if(window.history.state&&window.history.state.editForm)history.back();});
+
+  $('edit-save').addEventListener('click', async () => {
+    if(editPhotos.some(p=>p.startsWith('data:'))) return notify('Espera las fotos','error');
+    const name=$('edit-name').value.trim(), price=parseFloat($('edit-price').value), cat=$('edit-cat').value, idx=parseInt($('edit-id').value);
+    if(!name||!price||!cat) return showStatus($('edit-status'),'Faltan datos','error');
+    const p=products.productos[idx];
+    products.productos[idx]={id:p.id,nombre:name,precio:price,precio_anterior:parseFloat($('edit-old-price').value)||null,categoria:cat,disponible:$('edit-avail').value==='true',descripcion:$('edit-desc').value.trim(),fotos:[...editPhotos],foto:editPhotos[0]||'',destacado:false};
+    await saveProducts('Dependiente editó: '+name);
+    notify('✓ "'+name+'" actualizado');
+    closeEditForm();
+  });
+
+  $('modal-cancel').addEventListener('click',()=>$('delete-modal').classList.remove('show'));
+  $('delete-modal').addEventListener('click',e=>{if(e.target===$('delete-modal'))$('delete-modal').classList.remove('show');});
 
   $('modal-confirm').addEventListener('click', async () => {
     $('delete-modal').classList.remove('show');
-    if (pendingDelete !== null) {
-      const p = products.productos[pendingDelete];
-      products.productos.splice(pendingDelete, 1);
-      try {
-        await apiPut('data/products.json', products, 'Dependiente eliminó producto');
-        await addLog('Producto Eliminado (Dependiente)', p.nombre + ' - $' + p.precio);
-        notify('Producto eliminado');
-        renderProducts();
-      } catch (e) { notify('Error al eliminar', 'error'); }
-      pendingDelete = null;
+    if(pendingDelete!==null){
+      const p=products.productos[pendingDelete];
+      const photos=Array.isArray(p.fotos)?p.fotos:(p.foto?[p.foto]:[]);
+      for(const url of photos){try{await deleteImage(url);}catch(e){}}
+      products.productos.splice(pendingDelete,1);
+      await saveProducts('Dependiente eliminó: '+p.nombre);
+      notify('✓ Producto eliminado');
+      renderEditList();
+      pendingDelete=null;
     }
   });
 
-  $('btn-cancel-edit').addEventListener('click', () => {
-    $('edit-id').value = '';
-    $('form-title').textContent = '➕ Agregar Producto';
-    $('btn-cancel-edit').hidden = true;
-    ['p-name','p-price','p-old-price','p-desc'].forEach(id => $(id).value = '');
-    $('p-cat').value = ''; $('p-avail').value = 'true';
-  });
+  window.addEventListener('popstate',()=>{if(editFormOpen)closeEditForm();});
 
-  $('btn-save-prod').addEventListener('click', async () => {
-    const name = $('p-name').value.trim();
-    const price = parseFloat($('p-price').value);
-    const cat = $('p-cat').value;
-    if (!name || !price || !cat) return notify('Faltan datos obligatorios', 'error');
+  startFlow();
+});
 
-    const newProd = {
-      id: $('edit-id').value !== '' ? products.productos[$('edit-id').value].id : 'prod-' + Date.now(),
-      nombre: name, precio: price, precio_anterior: parseFloat($('p-old-price').value) || null,
-      categoria: cat, disponible: $('p-avail').value === 'true', descripcion: $('p-desc').value.trim(),
-      foto: $('edit-id').value !== '' ? (products.productos[$('edit-id').value].foto || '') : '',
-      fotos: $('edit-id').value !== '' ? (products.productos[$('edit-id').value].fotos || []) : []
-    };
-
-    const isEdit = $('edit-id').value !== '';
-    if (isEdit) products.productos[$('edit-id').value] = newProd;
-    else products.productos.push(newProd);
-
-    try {
-      await apiPut('data/products.json', products, isEdit ? 'Dependiente editó producto' : 'Dependiente creó producto');
-      await addLog(isEdit ? 'Producto Editado (Dependiente)' : 'Producto Creado (Dependiente)', name + ' - $' + price);
-      notify(isEdit ? 'Producto actualizado' : 'Producto creado');
-      $('btn-cancel-edit').click();
-      renderProducts();
-    } catch (e) { notify('Error al guardar', 'error'); }
-  });
-
-  // Iniciar
-  startApp();
+// PWA
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+let deferredPrompt;
+const installBtn = document.getElementById('install-btn');
+const installScreen = document.getElementById('install-screen');
+const installHint = document.getElementById('install-hint');
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt=e; installBtn.disabled=false; installBtn.textContent='📲 Instalar aplicación'; });
+installBtn.addEventListener('click', async () => {
+  if(!deferredPrompt){installHint.textContent='Menú del navegador → "Agregar a pantalla de inicio"';return;}
+  deferredPrompt.prompt();
+  const r=await deferredPrompt.userChoice;
+  if(r.outcome==='accepted'){installBtn.textContent='⏳ Instalando...';installBtn.disabled=true;}
+  deferredPrompt=null;
+});
+window.addEventListener('appinstalled', () => {
+  installScreen.hidden = true;
+  document.getElementById('token-screen').hidden = false;
 });
 </script>
 </body>
