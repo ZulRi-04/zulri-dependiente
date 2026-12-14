@@ -12,205 +12,326 @@
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="apple-touch-icon" href="logo.png">
 <style>
-:root{--bg:#e8e8ed;--bg-soft:#f5f5f7;--bg-card:#f5f5f7;--bg-elevated:#e8e8ed;--border:rgba(0,0,0,.08);--border-strong:rgba(0,0,0,.15);--accent:#0071e3;--accent-soft:#2997ff;--text:#1d1d1f;--text-soft:#6e6e73;--text-muted:#86868b;--success:#34c759;--danger:#ff3b30;--radius:18px;--shadow:0 4px 20px rgba(0,0,0,.08);--shadow-lg:0 12px 40px rgba(0,0,0,.12);--pad:clamp(20px,5vw,40px)}
+:root{
+  --bg:#e9e9ee;--bg-soft:#f5f5f7;--bg-card:#f6f6f8;--bg-elevated:#e3e3ea;
+  --border:rgba(10,14,26,.09);--border-strong:rgba(10,14,26,.17);
+  --accent:#0071e3;--accent-soft:#2997ff;--accent-deep:#004a99;
+  --lime:#00c46a;--amber:#ff9f0a;--danger:#ff3b30;--magenta:#ff2d92;
+  --text:#12141a;--text-soft:#5f6470;--text-muted:#8b909c;
+  --radius:18px;--shadow:0 4px 20px rgba(10,14,26,.08);--shadow-lg:0 18px 50px rgba(10,14,26,.16);
+  --pad:clamp(18px,5vw,40px);
+  --ink:#060a14;--ink-2:#0b1224;--glass:rgba(255,255,255,.055);--glass-line:rgba(255,255,255,.13);
+}
 [hidden]{display:none!important}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;font-size:14px;line-height:1.47;min-height:100vh}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.47;min-height:100vh;-webkit-font-smoothing:antialiased}
 body.lock{overflow:hidden}
-h1,h2,h3{font-weight:600}
-h1{font-size:1.5rem}
-h3{font-size:1rem;margin-bottom:12px}
+h1,h2,h3{font-weight:650;letter-spacing:-.01em}
+h1{font-size:1.45rem}h3{font-size:1rem;margin-bottom:12px}
 .muted{color:var(--text-soft)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:980px;padding:10px 20px;font-size:.85rem;font-weight:500;cursor:pointer;font-family:inherit;min-height:36px;transition:all .2s}
+img{max-width:100%;display:block}
+
+/* scrollbars propias */
+*{scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg-elevated);border-radius:20px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--accent-soft),var(--accent-deep));border-radius:20px;border:2px solid var(--bg-elevated)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--accent),var(--magenta))}
+
+/* ===== PORTAL (gates) ===== */
+.portal{position:fixed;inset:0;z-index:120;background:radial-gradient(120% 90% at 50% 0%,var(--ink-2) 0%,var(--ink) 62%,#03060d 100%);display:flex;align-items:center;justify-content:center;padding:24px;overflow-y:auto;color:#eaf0ff}
+.aurora{position:absolute;inset:-20%;pointer-events:none;filter:blur(70px);opacity:.75}
+.aurora i{position:absolute;display:block;border-radius:50%;mix-blend-mode:screen;animation:drift 22s ease-in-out infinite}
+.aurora i:nth-child(1){width:46vmax;height:46vmax;left:-8vmax;top:-6vmax;background:radial-gradient(circle,#0071e3 0%,transparent 68%)}
+.aurora i:nth-child(2){width:38vmax;height:38vmax;right:-6vmax;top:6vmax;background:radial-gradient(circle,#00e0c6 0%,transparent 68%);animation-delay:-7s}
+.aurora i:nth-child(3){width:40vmax;height:40vmax;left:18vmax;bottom:-14vmax;background:radial-gradient(circle,#ff2d92 0%,transparent 70%);opacity:.6;animation-delay:-13s}
+@keyframes drift{0%,100%{transform:translate3d(0,0,0) scale(1)}33%{transform:translate3d(5vmax,-4vmax,0) scale(1.12)}66%{transform:translate3d(-4vmax,5vmax,0) scale(.94)}}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+.portal-card{position:relative;z-index:2;width:100%;max-width:400px;background:var(--glass);border:1px solid var(--glass-line);border-radius:26px;padding:32px 26px;text-align:center;backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12)}
+.portal-card>*{animation:rise .65s cubic-bezier(.2,.8,.25,1) both}
+.portal-card>*:nth-child(2){animation-delay:.07s}
+.portal-card>*:nth-child(3){animation-delay:.13s}
+.portal-card>*:nth-child(4){animation-delay:.19s}
+.portal-card>*:nth-child(5){animation-delay:.25s}
+.portal-card>*:nth-child(6){animation-delay:.31s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.logo-ring{position:relative;width:104px;height:104px;margin:0 auto 20px;border-radius:30px;display:grid;place-items:center}
+.logo-ring::before{content:"";position:absolute;inset:-3px;border-radius:33px;background:conic-gradient(from 0deg,#0071e3,#00e0c6,#ff2d92,#ff9f0a,#0071e3);animation:spin 7s linear infinite;filter:blur(1px)}
+.logo-ring::after{content:"";position:absolute;inset:0;border-radius:30px;background:var(--ink-2)}
+.logo-ring img{position:relative;z-index:2;width:92px;height:92px;border-radius:26px;object-fit:cover}
+@keyframes spin{to{transform:rotate(360deg)}}
+.portal-title{font-size:1.7rem;font-weight:700;letter-spacing:-.02em;margin-bottom:8px;color:#fff}
+.portal-title em{font-style:normal;background:linear-gradient(92deg,#2997ff,#00e0c6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.portal-sub{color:#a9b6d4;font-size:.94rem;line-height:1.55;margin-bottom:22px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:980px;font-size:.78rem;font-weight:600;border:1px solid var(--glass-line);background:rgba(255,255,255,.05);color:#cfe0ff;margin-bottom:18px}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px currentColor;animation:blink 1.4s ease-in-out infinite}
+.chip[data-s="ready"] i{background:#00e0c6;animation:none}
+.chip[data-s="done"] i{background:var(--lime);animation:none}
+@keyframes blink{50%{opacity:.25}}
+.pbtn{display:flex;width:100%;align-items:center;justify-content:center;gap:9px;border:0;border-radius:980px;padding:16px 22px;font-size:1rem;font-weight:650;font-family:inherit;cursor:pointer;color:#fff;background:linear-gradient(96deg,#0071e3,#2997ff 55%,#00c9b7);box-shadow:0 14px 36px rgba(0,113,227,.42);transition:transform .18s,box-shadow .25s,filter .25s}
+.pbtn:hover{filter:brightness(1.08);box-shadow:0 18px 46px rgba(0,113,227,.55)}
+.pbtn:active{transform:scale(.97)}
+.pbtn:disabled{filter:grayscale(.55) brightness(.7);cursor:not-allowed;box-shadow:none}
+.pbtn.ghost{background:transparent;border:1px solid var(--glass-line);color:#cfe0ff;box-shadow:none;font-size:.86rem;padding:12px}
+.pbtn.ghost:hover{background:rgba(255,255,255,.07)}
+.linkish{display:block;width:100%;margin-top:14px;background:none;border:0;color:#7fb2ff;font-size:.82rem;font-family:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.linkish:hover{color:#a9d0ff}
+.disclosure{overflow:hidden;max-height:0;transition:max-height .4s cubic-bezier(.2,.8,.25,1)}
+.disclosure.open{max-height:340px}
+.disclosure-in{margin-top:14px;text-align:left;background:rgba(0,0,0,.28);border:1px solid var(--glass-line);border-radius:16px;padding:16px}
+.disclosure-in ol{margin:0;padding-left:20px;color:#b9c6e2;font-size:.85rem;display:flex;flex-direction:column;gap:9px;line-height:1.45}
+.disclosure-in b{color:#fff}
+.steps{display:flex;flex-direction:column;gap:10px;text-align:left;margin-bottom:20px}
+.step{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.045);border:1px solid var(--glass-line);border-radius:14px;padding:12px 14px}
+.step b{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.78rem;color:#04101f;background:linear-gradient(140deg,#00e0c6,#2997ff)}
+.step span{font-size:.88rem;color:#c8d5f0}
+.seal{position:relative;width:96px;height:96px;margin:0 auto 18px;display:grid;place-items:center}
+.seal .core{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font-size:2.2rem;color:#04120c;background:linear-gradient(140deg,#00e08a,#00c9b7);box-shadow:0 0 40px rgba(0,224,138,.5)}
+.seal .ring{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(0,224,138,.55);animation:burst 2.4s ease-out infinite}
+.seal .ring:nth-child(2){animation-delay:.8s}
+.seal .ring:nth-child(3){animation-delay:1.6s}
+@keyframes burst{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.lockbadge{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:980px;font-size:.78rem;font-weight:650;color:#ffd7a1;background:rgba(255,159,10,.13);border:1px solid rgba(255,159,10,.36);margin-bottom:18px}
+
+/* ===== APP ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:980px;padding:10px 20px;font-size:.85rem;font-weight:550;cursor:pointer;font-family:inherit;min-height:36px;transition:all .2s}
 .btn:active{transform:scale(.96)}
-.btn.oro{background:var(--accent);color:#fff}
+.btn.oro{background:linear-gradient(96deg,var(--accent),var(--accent-soft));color:#fff;box-shadow:0 6px 18px rgba(0,113,227,.28)}
 .btn.azul{background:transparent;color:var(--accent);border:1px solid var(--border-strong)}
 .btn.ghost{background:transparent;color:var(--text-soft);border:1px solid var(--border)}
-.btn.danger{background:rgba(255,59,48,.1);color:var(--danger);border:1px solid rgba(255,59,48,.3)}
-.btn.grande{width:100%;padding:12px;font-size:.9rem}
-.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.danger{background:rgba(255,59,48,.1);color:var(--danger);border:1px solid rgba(255,59,48,.32)}
+.btn.grande{width:100%;padding:13px;font-size:.92rem}
+.btn:disabled{opacity:.42;cursor:not-allowed}
 .btn-small{padding:6px 12px;font-size:.75rem;min-height:30px}
-.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:20px}
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:20px;box-shadow:var(--shadow)}
 .form-group{margin-bottom:14px}
-.form-group label{display:block;font-size:.8rem;font-weight:600;color:var(--text-soft);margin-bottom:6px}
-.form-group input,.form-group textarea,.form-group select{width:100%;padding:10px 12px;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg);color:var(--text);font-family:inherit;font-size:.9rem;outline:none}
-.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--accent)}
-.form-group textarea{resize:vertical;min-height:60px}
+.form-group label{display:block;font-size:.8rem;font-weight:650;color:var(--text-soft);margin-bottom:6px}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:11px 13px;border:1px solid var(--border-strong);border-radius:11px;background:var(--bg);color:var(--text);font-family:inherit;font-size:.92rem;outline:none;transition:border-color .2s,box-shadow .2s}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,113,227,.14)}
+.form-group textarea{resize:vertical;min-height:62px}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pass-wrap{position:relative}
-.pass-wrap input{padding-right:42px}
-.pass-eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1.1rem;color:var(--text-muted);padding:4px}
-.photo-btn{display:inline-flex;align-items:center;gap:8px;background:var(--bg);border:2px dashed var(--border-strong);color:var(--text-soft);padding:12px 18px;border-radius:12px;cursor:pointer;font-size:.9rem;font-weight:500;font-family:inherit;transition:all .3s}
-.photo-btn:hover{border-color:var(--accent);color:var(--accent)}
-.photo-counter{font-size:.8rem;color:var(--text-muted);margin-top:6px}
-.photo-hint{font-size:.75rem;color:var(--text-muted);margin-top:4px;font-style:italic}
-.photo-carousel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 0;margin-top:12px}
-.photo-carousel::-webkit-scrollbar{display:none}
+.pass-wrap input{padding-right:44px}
+.pass-eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;cursor:pointer;font-size:1.05rem;padding:6px;line-height:1}
+.photo-btn{display:inline-flex;align-items:center;gap:8px;background:var(--bg);border:2px dashed var(--border-strong);color:var(--text-soft);padding:12px 18px;border-radius:13px;cursor:pointer;font-size:.9rem;font-weight:550;font-family:inherit;transition:all .25s}
+.photo-btn:hover{border-color:var(--accent);color:var(--accent);background:rgba(0,113,227,.05)}
+.photo-counter{font-size:.78rem;color:var(--text-muted);margin-top:6px}
+.photo-hint{font-size:.74rem;color:var(--text-muted);margin-top:4px;font-style:italic}
+.photo-carousel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px;margin-top:10px}
 .photo-item{flex:0 0 auto;width:140px;position:relative;scroll-snap-align:start}
-.photo-item img{width:140px;height:140px;object-fit:cover;border-radius:12px;border:1px solid var(--border)}
-.photo-order{position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.photo-item img{width:140px;height:140px;object-fit:cover;border-radius:13px;border:1px solid var(--border)}
+.photo-order{position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;background:linear-gradient(140deg,var(--accent-soft),var(--accent-deep));color:#fff;font-size:.7rem;font-weight:700;display:grid;place-items:center}
 .photo-controls{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);display:flex;gap:4px}
-.photo-ctrl-btn{width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.75);color:#fff;border:0;cursor:pointer;font-size:.75rem;display:flex;align-items:center;justify-content:center}
+.photo-ctrl-btn{width:25px;height:25px;border-radius:50%;background:rgba(4,8,18,.8);color:#fff;border:0;cursor:pointer;font-size:.75rem;display:grid;place-items:center}
+.photo-ctrl-btn:hover{background:var(--accent)}
 .photo-ctrl-btn:disabled{opacity:.3}
-.photo-remove{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:rgba(255,59,48,.9);color:#fff;border:0;cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center}
-.photo-uploading{opacity:.6}
-.photo-spinner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.6);border-radius:12px;z-index:5}
-.photo-spinner::after{content:"";width:32px;height:32px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.upload-progress-bar{width:100%;height:4px;background:var(--border);border-radius:2px;margin-top:8px;overflow:hidden}
-.upload-progress-fill{height:100%;background:var(--accent);border-radius:2px;transition:width .3s}
-.upload-status{font-size:.8rem;color:var(--accent);margin-top:6px;font-weight:600;text-align:center}
-.list-item{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px}
-.list-thumb{width:50px;height:50px;border-radius:10px;overflow:hidden;flex-shrink:0;background:var(--bg)}
+.photo-remove{position:absolute;top:6px;right:6px;width:27px;height:27px;border-radius:50%;background:rgba(255,59,48,.92);color:#fff;border:0;cursor:pointer;font-size:.85rem;display:grid;place-items:center}
+.photo-uploading{opacity:.62}
+.photo-spinner{position:absolute;inset:0;display:grid;place-items:center;background:rgba(4,8,18,.62);border-radius:13px;z-index:5}
+.photo-spinner::after{content:"";width:32px;height:32px;border:3px solid rgba(255,255,255,.28);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.upload-progress-bar{width:100%;height:5px;background:var(--border);border-radius:20px;margin-top:8px;overflow:hidden}
+.upload-progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),#00e0c6);border-radius:20px;transition:width .3s}
+.upload-status{font-size:.78rem;color:var(--accent);margin-top:6px;font-weight:650;text-align:center}
+.toolbar{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:12px}
+.toolbar input,.toolbar select{width:100%;padding:10px 12px;border:1px solid var(--border-strong);border-radius:11px;background:var(--bg-card);color:var(--text);font-family:inherit;font-size:.86rem;outline:none}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--accent)}
+@media(min-width:560px){.toolbar{grid-template-columns:1.6fr 1fr 1fr}}
+.list-count{font-size:.76rem;color:var(--text-muted);margin-bottom:10px}
+.list-item{background:var(--bg-card);border:1px solid var(--border);border-radius:13px;padding:13px;display:flex;align-items:center;margin-bottom:10px;gap:11px;transition:border-color .2s,transform .2s}
+.list-item:hover{border-color:var(--border-strong);transform:translateY(-1px)}
+.list-thumb{width:52px;height:52px;border-radius:11px;overflow:hidden;flex-shrink:0;background:var(--bg-elevated);cursor:pointer;display:grid;place-items:center;font-size:1.1rem;color:var(--text-muted)}
 .list-thumb img{width:100%;height:100%;object-fit:cover}
 .list-info{flex:1;min-width:0}
-.list-info h4{font-size:.9rem;font-weight:600;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.list-info p{font-size:.8rem;color:var(--text-soft);margin:0}
+.list-info h4{font-size:.9rem;font-weight:650;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list-info p{font-size:.78rem;color:var(--text-soft);margin:0}
 .list-actions{display:flex;gap:6px;flex-shrink:0}
-.status-msg{padding:10px 14px;border-radius:10px;margin-top:10px;font-size:.85rem}
-.status-msg.success{background:rgba(52,199,89,.1);color:var(--success)}
-.status-msg.error{background:rgba(255,59,48,.1);color:var(--danger)}
-.tabs{display:flex;gap:8px;margin-bottom:20px;border-bottom:2px solid var(--border);overflow-x:auto;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{padding:10px 16px;background:transparent;border:none;border-bottom:3px solid transparent;color:var(--text-soft);font-size:.85rem;font-weight:600;cursor:pointer;white-space:nowrap;font-family:inherit}
+.tagoff{display:inline-block;font-size:.62rem;font-weight:700;padding:2px 7px;border-radius:980px;background:rgba(255,59,48,.12);color:var(--danger);border:1px solid rgba(255,59,48,.3);margin-left:6px}
+.status-msg{padding:10px 14px;border-radius:11px;margin-top:10px;font-size:.85rem}
+.status-msg.success{background:rgba(0,196,106,.12);color:#04804a;border:1px solid rgba(0,196,106,.3)}
+.status-msg.error{background:rgba(255,59,48,.1);color:var(--danger);border:1px solid rgba(255,59,48,.3)}
+.tabs{display:flex;gap:8px;margin-bottom:20px;border-bottom:2px solid var(--border);overflow-x:auto}
+.tab{padding:11px 17px;background:transparent;border:0;border-bottom:3px solid transparent;color:var(--text-soft);font-size:.86rem;font-weight:650;cursor:pointer;white-space:nowrap;font-family:inherit}
 .tab.active{color:var(--accent);border-bottom-color:var(--accent)}
-.tab-content{display:none}
-.tab-content.active{display:block}
-.dep-header{padding:16px var(--pad);border-bottom:1px solid var(--border);background:var(--bg-soft);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-.header-actions{display:flex;gap:8px;align-items:center}
+.tab-content{display:none}.tab-content.active{display:block}
+.dep-header{position:sticky;top:0;z-index:60;padding:14px var(--pad);border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--bg-soft) 88%,transparent);backdrop-filter:blur(18px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.header-actions{display:flex;gap:9px;align-items:center}
 .toggle{position:relative;display:inline-block;width:44px;height:24px;flex-shrink:0}
 .toggle input{opacity:0;width:0;height:0}
 .toggle-slider{position:absolute;cursor:pointer;inset:0;background:var(--border-strong);border-radius:24px;transition:.3s}
 .toggle-slider::before{content:"";position:absolute;height:18px;width:18px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.3s}
-.toggle input:checked + .toggle-slider{background:var(--accent)}
+.toggle input:checked + .toggle-slider{background:linear-gradient(90deg,var(--accent),#00c9b7)}
 .toggle input:checked + .toggle-slider::before{transform:translateX(20px)}
-.login-screen{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;z-index:100}
-.login-box{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:30px;width:100%;max-width:360px;text-align:center;box-shadow:var(--shadow-lg)}
-.login-box img{width:80px;height:80px;border-radius:18px;margin-bottom:20px;object-fit:cover}
-.login-box h2{font-size:1.4rem;margin-bottom:8px}
-.login-box p{color:var(--text-soft);font-size:.9rem;margin-bottom:24px}
-.login-box input{width:100%;padding:12px;border:1px solid var(--border-strong);border-radius:10px;margin-bottom:12px;font-size:1rem;background:var(--bg);color:var(--text);font-family:inherit;outline:none}
-.login-box input:focus{border-color:var(--accent)}
-.forgot-link{display:block;margin-top:16px;font-size:.8rem;color:var(--accent);text-decoration:none}
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:200;opacity:0;pointer-events:none;transition:opacity .3s}
+.app-screen{position:fixed;inset:0;z-index:110;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;overflow-y:auto}
+.app-box{background:var(--bg-card);border:1px solid var(--border);border-radius:22px;padding:30px 26px;width:100%;max-width:370px;text-align:center;box-shadow:var(--shadow-lg)}
+.app-box img{width:78px;height:78px;border-radius:20px;margin:0 auto 18px;object-fit:cover}
+.app-box h2{font-size:1.35rem;margin-bottom:8px}
+.app-box p{color:var(--text-soft);font-size:.9rem;margin-bottom:20px;line-height:1.5}
+.app-box input{width:100%;padding:12px;border:1px solid var(--border-strong);border-radius:11px;margin-bottom:12px;font-size:1rem;background:var(--bg);color:var(--text);font-family:inherit;outline:none}
+.app-box input:focus{border-color:var(--accent)}
+.forgot-link{display:block;margin-top:15px;font-size:.82rem;color:var(--accent);text-decoration:none}
+.modal-overlay{position:fixed;inset:0;background:rgba(6,10,20,.55);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:200;opacity:0;pointer-events:none;transition:opacity .28s;padding:20px}
 .modal-overlay.show{opacity:1;pointer-events:auto}
-.modal{background:var(--bg-card);border-radius:16px;padding:24px;max-width:400px;width:90%;text-align:center}
-.modal h3{margin-bottom:10px}
+.modal{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;padding:24px;max-width:400px;width:100%;text-align:center;transform:scale(.94);transition:transform .28s}
+.modal-overlay.show .modal{transform:scale(1)}
 .modal p{color:var(--text-soft);font-size:.9rem;margin-bottom:20px}
-.modal-actions{display:flex;gap:10px;justify-content:center}
-.modal-actions .btn{flex:1}
-.global-toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:500;background:var(--bg-card);border:1px solid var(--border-strong);color:var(--text);padding:12px 20px;border-radius:12px;font-size:.85rem;font-weight:500;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:8px;animation:toastIn .3s}
-.global-toast.success{border-color:var(--success)}
-.global-toast.error{border-color:var(--danger)}
-@keyframes toastIn{from{transform:translate(-50%,-20px);opacity:0}}
+.modal-actions{display:flex;gap:10px}.modal-actions .btn{flex:1}
+.lb{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px}
+.lb-ov{position:absolute;inset:0;background:rgba(4,8,18,.72);backdrop-filter:blur(8px)}
+.lb-box{position:relative;max-width:min(92vw,760px);width:100%;display:flex;flex-direction:column;align-items:center;animation:rise .3s}
+.lb-box img{max-width:100%;max-height:72vh;object-fit:contain;border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.lb-nav{display:flex;align-items:center;gap:14px;margin-top:14px}
+.lb-btn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;cursor:pointer;font-size:1.2rem;display:grid;place-items:center}
+.lb-btn:hover{background:var(--accent)}
+.lb-count{color:#fff;font-size:.82rem;min-width:54px;text-align:center}
+.lb-close{position:absolute;top:-12px;right:-12px;width:34px;height:34px;border-radius:50%;background:rgba(255,59,48,.92);color:#fff;border:0;cursor:pointer}
+#toast-wrap{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));z-index:500;display:flex;flex-direction:column;gap:8px;width:min(94vw,470px)}
+.toast{background:var(--bg-card);border:1px solid var(--border-strong);color:var(--text);padding:12px 16px;border-radius:13px;font-size:.86rem;font-weight:550;box-shadow:var(--shadow-lg);display:flex;align-items:center;justify-content:space-between;gap:12px;animation:rise .3s}
+.toast.success{border-color:rgba(0,196,106,.5)}
+.toast.error{border-color:rgba(255,59,48,.5)}
+.toast button{background:none;border:0;color:var(--accent);font-weight:700;font-family:inherit;font-size:.82rem;cursor:pointer;padding:5px 8px;border-radius:8px}
+.toast button:hover{background:rgba(0,113,227,.1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<!-- 1. PANTALLA DE INSTALACIÓN (primero) -->
-<div class="login-screen" id="install-screen">
-  <div class="login-box">
-    <img src="logo.png" alt="ZulRi">
-    <h2>ZulRi Dependiente</h2>
-    <p>Instala la aplicación en tu teléfono para comenzar</p>
-    <button class="btn oro grande" id="install-btn" disabled>⏳ Preparando instalación…</button>
-    <p class="muted" style="font-size:.8rem;margin-top:16px" id="install-hint">Toca el botón para instalar.</p>
+<!-- PORTAL 1 · INSTALAR -->
+<div class="portal" id="gate-install">
+  <div class="aurora"><i></i><i></i><i></i></div><div class="grain"></div>
+  <div class="portal-card">
+    <div class="logo-ring"><img src="logo.png" alt="ZulRi"></div>
+    <h1 class="portal-title">ZulRi <em>Dependiente</em></h1>
+    <p class="portal-sub">Esta herramienta funciona solo como aplicación instalada. Instálala para continuar.</p>
+    <span class="chip" id="install-chip" data-s="wait"><i></i><span id="chip-text">Preparando instalación…</span></span>
+    <button class="pbtn" id="install-btn" disabled>⏳ Preparando…</button>
+    <button class="linkish" id="install-help-btn">¿No aparece el botón? Instalar manualmente</button>
+    <div class="disclosure" id="install-help"><div class="disclosure-in"><ol>
+      <li>Abre el menú <b>⋮</b> de Chrome (arriba a la derecha).</li>
+      <li>Toca <b>Instalar aplicación</b> o <b>Agregar a pantalla de inicio</b>.</li>
+      <li>Confirma con <b>Instalar</b>.</li>
+      <li>Abre <b>ZulRi Dep</b> desde tu pantalla de inicio.</li>
+    </ol></div></div>
   </div>
 </div>
 
-<!-- 2. PANTALLA DE TOKEN (después de instalar) -->
-<div class="login-screen" id="token-screen" hidden>
-  <div class="login-box">
-    <img src="logo.png" alt="ZulRi">
-    <h2>Configuración Inicial</h2>
-    <p>Pídele al administrador el token de GitHub y pégalo aquí.</p>
-    <div class="pass-wrap">
-      <input type="password" id="token-input" placeholder="Token de GitHub (ghp_...)">
-      <button class="pass-eye" id="token-eye">👁</button>
+<!-- PORTAL 2 · YA INSTALADA (página bloqueada) -->
+<div class="portal" id="gate-locked" hidden>
+  <div class="aurora"><i></i><i></i><i></i></div><div class="grain"></div>
+  <div class="portal-card">
+    <div class="seal"><span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="core">✓</span></div>
+    <h1 class="portal-title" id="locked-title">Aplicación <em>instalada</em></h1>
+    <p class="portal-sub" id="locked-sub">Listo. A partir de ahora todo se hace desde la aplicación, no desde el navegador.</p>
+    <span class="lockbadge">🔒 Esta página queda bloqueada</span>
+    <div class="steps">
+      <div class="step"><b>1</b><span>Sal de Chrome o minimiza el navegador.</span></div>
+      <div class="step"><b>2</b><span>Busca el ícono <b style="all:unset;font-weight:700;color:#fff">ZulRi Dep</b> en tu pantalla de inicio.</span></div>
+      <div class="step"><b>3</b><span>Ábrelo. Ahí ingresas tu usuario y contraseña.</span></div>
     </div>
-    <button class="btn oro grande" id="btn-save-token" style="margin-top:12px">Guardar Token</button>
+    <button class="pbtn ghost" id="locked-help-btn">No encuentro el ícono</button>
+    <div class="disclosure" id="locked-help"><div class="disclosure-in"><ol>
+      <li>Desliza hacia arriba para abrir el <b>cajón de aplicaciones</b>.</li>
+      <li>Escribe <b>ZulRi</b> en el buscador de apps.</li>
+      <li>Si no aparece, mantén presionado el ícono y arrástralo a la pantalla de inicio.</li>
+    </ol></div></div>
+    <button class="linkish" id="locked-reset">¿Desinstalaste la app? Volver a instalar</button>
+  </div>
+</div>
+
+<!-- TOKEN -->
+<div class="app-screen" id="screen-token" hidden>
+  <div class="app-box">
+    <img src="logo.png" alt="ZulRi">
+    <h2>Configuración inicial</h2>
+    <p>Pídele al administrador el token de GitHub y pégalo aquí. Solo se pide una vez.</p>
+    <div class="pass-wrap"><input type="password" id="token-input" placeholder="Token de GitHub (ghp_…)"><button class="pass-eye" id="token-eye">👁</button></div>
+    <button class="btn oro grande" id="btn-save-token">Guardar token</button>
     <div id="token-status" class="status-msg" hidden></div>
   </div>
 </div>
 
-<!-- 3. PANTALLA DE LOGIN (después del token) -->
-<div class="login-screen" id="login-screen" hidden>
-  <div class="login-box">
+<!-- LOGIN -->
+<div class="app-screen" id="screen-login" hidden>
+  <div class="app-box">
     <img src="logo.png" alt="ZulRi">
     <h2>Panel Dependiente</h2>
     <p>Ingresa tus credenciales</p>
     <input type="text" id="login-user" placeholder="Usuario" autocomplete="off">
-    <div class="pass-wrap">
-      <input type="password" id="login-pass" placeholder="Contraseña">
-      <button class="pass-eye" id="login-eye">👁</button>
-    </div>
-    <button class="btn oro grande" id="btn-login" style="margin-top:12px">Entrar</button>
-    <a href="https://wa.me/5353745048?text=Hola,%20soy%20dependiente%20y%20olvid%C3%A9%20mi%20contrase%C3%B1a%20del%20panel" target="_blank" class="forgot-link">¿Olvidaste tu contraseña?</a>
+    <div class="pass-wrap"><input type="password" id="login-pass" placeholder="Contraseña"><button class="pass-eye" id="login-eye">👁</button></div>
+    <button class="btn oro grande" id="btn-login" style="margin-top:6px">Entrar</button>
+    <a class="forgot-link" href="https://wa.me/5353745048?text=Hola,%20soy%20dependiente%20y%20olvid%C3%A9%20mi%20contrase%C3%B1a%20del%20panel" target="_blank" rel="noopener">¿Olvidaste tu contraseña?</a>
     <div id="login-status" class="status-msg" hidden></div>
   </div>
 </div>
 
-<!-- 4. PANTALLA DE USUARIO ELIMINADO -->
-<div class="login-screen" id="banned-screen" hidden>
-  <div class="login-box">
-    <div style="font-size:3rem;margin-bottom:10px">🚫</div>
-    <h2>Sesión Cerrada</h2>
-    <p>Tu usuario ha sido eliminado del sistema. Contacta al administrador.</p>
-    <button class="btn ghost grande" id="btn-back-login" style="margin-top:16px">Volver al inicio</button>
+<!-- EXPULSADO -->
+<div class="app-screen" id="screen-banned" hidden>
+  <div class="app-box">
+    <div style="font-size:3rem;margin-bottom:8px">🚫</div>
+    <h2>Su usuario ha sido eliminado</h2>
+    <p>El administrador retiró tu acceso. Contacta con él para reactivarlo.</p>
+    <button class="btn ghost grande" id="btn-back-login">Volver al inicio</button>
   </div>
 </div>
 
-<!-- 5. APP PRINCIPAL -->
-<div id="app-content" hidden>
+<!-- APP -->
+<div id="app" hidden>
   <header class="dep-header">
-    <div>
-      <h1>⚙️ ZulRi Dependiente</h1>
-      <p class="muted" style="font-size:.8rem">Sesión: <span id="session-name">...</span></p>
-    </div>
+    <div><h1>⚙️ ZulRi Dependiente</h1><p class="muted" style="font-size:.78rem">Sesión: <span id="session-name">…</span></p></div>
     <div class="header-actions">
       <label class="toggle" title="Modo oscuro"><input type="checkbox" id="dark-toggle"><span class="toggle-slider"></span></label>
       <button class="btn danger btn-small" id="btn-logout">Cerrar sesión</button>
     </div>
   </header>
 
-  <main style="padding:20px var(--pad);max-width:800px;margin:0 auto">
+  <main style="padding:20px var(--pad);max-width:820px;margin:0 auto">
     <div class="tabs">
       <button class="tab active" data-tab="add">➕ Agregar</button>
       <button class="tab" data-tab="edit">✏️ Editar</button>
     </div>
 
-    <!-- AGREGAR -->
     <div id="tab-add" class="tab-content active">
       <div class="card">
-        <h3>➕ Agregar Producto</h3>
-        <div class="form-group"><label>Nombre *</label><input type="text" id="add-name"></div>
+        <h3>➕ Agregar producto</h3>
+        <div class="form-group"><label>Nombre *</label><input type="text" id="add-name" placeholder="Split Milexus 1 tonelada"></div>
         <div class="form-row">
-          <div class="form-group"><label>Precio (USD) *</label><input type="number" id="add-price" step="0.01"></div>
-          <div class="form-group"><label>Precio Anterior</label><input type="number" id="add-old-price" step="0.01"></div>
+          <div class="form-group"><label>Precio (USD) *</label><input type="number" id="add-price" step="0.01" min="0"></div>
+          <div class="form-group"><label>Precio anterior</label><input type="number" id="add-old-price" step="0.01" min="0"></div>
         </div>
         <div class="form-row">
-          <div class="form-group"><label>Categoría *</label><select id="add-cat"><option value="">...</option><option>Climatización</option><option>Cocina</option><option>Refrigeración</option><option>Lavado</option><option>TV</option><option>Energía</option></select></div>
-          <div class="form-group"><label>Disponible</label><select id="add-avail"><option value="true">Sí</option><option value="false">No</option></select></div>
+          <div class="form-group"><label>Categoría *</label><select id="add-cat"><option value="">Selecciona…</option><option>Climatización</option><option>Cocina</option><option>Refrigeración</option><option>Lavado</option><option>TV</option><option>Energía</option></select></div>
+          <div class="form-group"><label>Disponible</label><select id="add-avail"><option value="true">Sí</option><option value="false">No (agotado)</option></select></div>
         </div>
         <div class="form-group"><label>Descripción</label><textarea id="add-desc" rows="2"></textarea></div>
         <div class="form-group">
           <label>Fotos (hasta 5)</label>
           <input type="file" id="add-image" accept="image/*" multiple hidden>
           <label for="add-image" class="photo-btn">📷 Agregar fotos</label>
-          <div class="photo-hint">Usa ↑↓ para reordenar.</div>
+          <div class="photo-hint">Usa ↑↓ para reordenar. La primera será la principal.</div>
           <div class="photo-counter" id="add-photo-counter"></div>
           <div class="photo-carousel" id="add-photo-carousel"></div>
         </div>
-        <button class="btn oro grande" id="add-save">💾 Guardar Producto</button>
+        <button class="btn oro grande" id="add-save">💾 Guardar producto</button>
         <div id="add-status"></div>
       </div>
     </div>
 
-    <!-- EDITAR -->
     <div id="tab-edit" class="tab-content">
       <div id="edit-list-view">
-        <h3>📦 Selecciona un producto</h3>
-        <div id="edit-product-list"><p class="muted">Cargando...</p></div>
+        <div class="toolbar">
+          <input type="search" id="q" placeholder="🔍 Buscar producto…">
+          <select id="fcat"><option value="">Todas las categorías</option></select>
+          <select id="sort">
+            <option value="recent">Más recientes</option>
+            <option value="az">Nombre A–Z</option>
+            <option value="za">Nombre Z–A</option>
+            <option value="pl">Precio menor</option>
+            <option value="ph">Precio mayor</option>
+          </select>
+        </div>
+        <div class="list-count" id="list-count"></div>
+        <div id="edit-product-list"><p class="muted">Cargando…</p></div>
       </div>
       <div id="edit-form-view" hidden>
         <button class="btn ghost" id="edit-back" style="margin-bottom:14px">← Volver</button>
@@ -219,12 +340,12 @@ h3{font-size:1rem;margin-bottom:12px}
           <input type="hidden" id="edit-id">
           <div class="form-group"><label>Nombre *</label><input type="text" id="edit-name"></div>
           <div class="form-row">
-            <div class="form-group"><label>Precio (USD) *</label><input type="number" id="edit-price" step="0.01"></div>
-            <div class="form-group"><label>Precio Anterior</label><input type="number" id="edit-old-price" step="0.01"></div>
+            <div class="form-group"><label>Precio (USD) *</label><input type="number" id="edit-price" step="0.01" min="0"></div>
+            <div class="form-group"><label>Precio anterior</label><input type="number" id="edit-old-price" step="0.01" min="0"></div>
           </div>
           <div class="form-row">
-            <div class="form-group"><label>Categoría *</label><select id="edit-cat"><option value="">...</option><option>Climatización</option><option>Cocina</option><option>Refrigeración</option><option>Lavado</option><option>TV</option><option>Energía</option></select></div>
-            <div class="form-group"><label>Disponible</label><select id="edit-avail"><option value="true">Sí</option><option value="false">No</option></select></div>
+            <div class="form-group"><label>Categoría *</label><select id="edit-cat"><option value="">Selecciona…</option><option>Climatización</option><option>Cocina</option><option>Refrigeración</option><option>Lavado</option><option>TV</option><option>Energía</option></select></div>
+            <div class="form-group"><label>Disponible</label><select id="edit-avail"><option value="true">Sí</option><option value="false">No (agotado)</option></select></div>
           </div>
           <div class="form-group"><label>Descripción</label><textarea id="edit-desc" rows="2"></textarea></div>
           <div class="form-group">
@@ -235,7 +356,7 @@ h3{font-size:1rem;margin-bottom:12px}
             <div class="photo-counter" id="edit-photo-counter"></div>
             <div class="photo-carousel" id="edit-photo-carousel"></div>
           </div>
-          <button class="btn oro grande" id="edit-save">💾 Guardar Cambios</button>
+          <button class="btn oro grande" id="edit-save">💾 Guardar cambios</button>
           <div id="edit-status"></div>
         </div>
       </div>
@@ -243,411 +364,338 @@ h3{font-size:1rem;margin-bottom:12px}
   </main>
 </div>
 
-<!-- Modal -->
-<div class="modal-overlay" id="delete-modal">
-  <div class="modal">
-    <h3>¿Eliminar producto?</h3>
-    <p id="modal-text">No se puede deshacer.</p>
-    <div class="modal-actions">
-      <button class="btn ghost" id="modal-cancel">Cancelar</button>
-      <button class="btn danger" id="modal-confirm">Eliminar</button>
-    </div>
+<div class="modal-overlay" id="delete-modal"><div class="modal">
+  <h3>¿Eliminar producto?</h3><p id="modal-text">No se puede deshacer.</p>
+  <div class="modal-actions"><button class="btn ghost" id="modal-cancel">Cancelar</button><button class="btn danger" id="modal-confirm">Eliminar</button></div>
+</div></div>
+
+<div class="lb" id="lightbox" hidden>
+  <div class="lb-ov" id="lb-overlay"></div>
+  <div class="lb-box">
+    <button class="lb-close" id="lb-close">✕</button>
+    <img id="lb-img" src="" alt="Foto">
+    <div class="lb-nav"><button class="lb-btn" id="lb-prev">‹</button><span class="lb-count" id="lb-count"></span><button class="lb-btn" id="lb-next">›</button></div>
   </div>
 </div>
 
+<div id="toast-wrap"></div>
+
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-  'use strict';
-  const CONFIG = { user: 'ZulRi-04', repo: 'zulri-supermarket', branch: 'main' };
-  const MAX_PHOTOS = 5;
-  let products = [];
-  let addPhotos = [], editPhotos = [];
-  let depToken = localStorage.getItem('dep_github_token') || '';
-  let currentUser = localStorage.getItem('dep_session') || null;
-  let pendingDelete = null;
-  let editFormOpen = false;
+(function(){
+'use strict';
+const CONFIG={user:'ZulRi-04',repo:'zulri-supermarket',branch:'main'};
+const MAX_PHOTOS=5, INSTALLED_KEY='dep_pwa_installed';
+const $=id=>document.getElementById(id);
+let products={tienda:{},productos:[]};
+let addPhotos=[],editPhotos=[];
+let depToken=localStorage.getItem('dep_github_token')||'';
+let currentUser=localStorage.getItem('dep_session')||null;
+let editFormOpen=false,pendingDelete=null,deferredPrompt=null;
+let undoStash=null,undoTimer=null;
+let filters={q:'',cat:'',sort:'recent'};
+let lb={photos:[],i:0};
 
-  const $ = id => document.getElementById(id);
+/* ---------- tema ---------- */
+function applyDark(d){const r=document.documentElement.style;
+  if(d){r.setProperty('--bg','#080c17');r.setProperty('--bg-soft','#0d1424');r.setProperty('--bg-card','#121b2e');r.setProperty('--bg-elevated','#18223a');r.setProperty('--text','#eef3fb');r.setProperty('--text-soft','#b3c0d6');r.setProperty('--text-muted','#8593ab');r.setProperty('--border','rgba(150,170,200,.14)');r.setProperty('--border-strong','rgba(150,170,200,.26)');}
+  else{r.setProperty('--bg','#e9e9ee');r.setProperty('--bg-soft','#f5f5f7');r.setProperty('--bg-card','#f6f6f8');r.setProperty('--bg-elevated','#e3e3ea');r.setProperty('--text','#12141a');r.setProperty('--text-soft','#5f6470');r.setProperty('--text-muted','#8b909c');r.setProperty('--border','rgba(10,14,26,.09)');r.setProperty('--border-strong','rgba(10,14,26,.17)');}
+}
+const savedDark=localStorage.getItem('zulri_dark_mode')==='true';
+applyDark(savedDark); $('dark-toggle').checked=savedDark;
+$('dark-toggle').addEventListener('change',()=>{const d=$('dark-toggle').checked;localStorage.setItem('zulri_dark_mode',d?'true':'false');applyDark(d);notify(d?'Modo oscuro activado':'Modo claro activado');});
 
-  // === MODO OSCURO ===
-  const savedDark = localStorage.getItem('zulri_dark_mode') === 'true';
-  if (savedDark) applyDark(true);
-  $('dark-toggle').checked = savedDark;
+/* ---------- ojito ---------- */
+function eye(i,e){const inp=$(i),btn=$(e);btn.addEventListener('click',()=>{const show=inp.type==='password';inp.type=show?'text':'password';btn.textContent=show?'🙈':'👁';});}
+eye('token-input','token-eye'); eye('login-pass','login-eye');
 
-  function applyDark(isDark) {
-    const r = document.documentElement;
-    if (isDark) {
-      r.style.setProperty('--bg','#0a0e1a'); r.style.setProperty('--bg-soft','#0f1525');
-      r.style.setProperty('--bg-card','#141c2e'); r.style.setProperty('--bg-elevated','#1a2440');
-      r.style.setProperty('--text','#f1f5f9'); r.style.setProperty('--text-soft','#cbd5e1');
-      r.style.setProperty('--text-muted','#94a3b8'); r.style.setProperty('--border','rgba(148,163,184,.12)');
-      r.style.setProperty('--border-strong','rgba(148,163,184,.22)');
-    } else {
-      r.style.setProperty('--bg','#e8e8ed'); r.style.setProperty('--bg-soft','#f5f5f7');
-      r.style.setProperty('--bg-card','#f5f5f7'); r.style.setProperty('--bg-elevated','#e8e8ed');
-      r.style.setProperty('--text','#1d1d1f'); r.style.setProperty('--text-soft','#6e6e73');
-      r.style.setProperty('--text-muted','#86868b'); r.style.setProperty('--border','rgba(0,0,0,.08)');
-      r.style.setProperty('--border-strong','rgba(0,0,0,.15)');
-    }
-  }
+/* ---------- feedback ---------- */
+function notify(msg,type,action){
+  const t=document.createElement('div');
+  t.className='toast '+(type||'success');
+  const s=document.createElement('span'); s.textContent=(type==='error'?'⚠ ':'✓ ')+msg; t.appendChild(s);
+  if(action){const b=document.createElement('button');b.textContent=action.label;b.onclick=()=>{t.remove();action.fn();};t.appendChild(b);}
+  $('toast-wrap').appendChild(t);
+  setTimeout(()=>{t.style.transition='opacity .3s,transform .3s';t.style.opacity='0';t.style.transform='translateY(10px)';setTimeout(()=>t.remove(),300);},action?8000:3400);
+  return t;
+}
+function showStatus(el,msg,type){if(!el)return;el.className='status-msg '+type;el.textContent=msg;el.hidden=false;setTimeout(()=>{el.hidden=true;el.textContent='';},5000);}
 
-  $('dark-toggle').addEventListener('change', () => {
-    const d = $('dark-toggle').checked;
-    localStorage.setItem('zulri_dark_mode', d?'true':'false');
-    applyDark(d);
-  });
+/* ---------- api ---------- */
+async function sha256(m){const b=new TextEncoder().encode(m);const h=await crypto.subtle.digest('SHA-256',b);return Array.from(new Uint8Array(h)).map(x=>x.toString(16).padStart(2,'0')).join('');}
+async function apiGet(path){
+  const r=await fetch('https://api.github.com/repos/'+CONFIG.user+'/'+CONFIG.repo+'/contents/'+path+'?ref='+CONFIG.branch+'&t='+Date.now(),{headers:{'Authorization':'token '+depToken}});
+  if(r.status===404)return null; if(!r.ok)throw new Error('API '+r.status);
+  const d=await r.json(); return JSON.parse(decodeURIComponent(escape(atob(d.content))));
+}
+async function apiPut(path,content,message){
+  let sha=null;
+  const ex=await fetch('https://api.github.com/repos/'+CONFIG.user+'/'+CONFIG.repo+'/contents/'+path+'?ref='+CONFIG.branch,{headers:{'Authorization':'token '+depToken}});
+  if(ex.ok)sha=(await ex.json()).sha;
+  const body={message,content:btoa(unescape(encodeURIComponent(JSON.stringify(content,null,2)))),branch:CONFIG.branch};
+  if(sha)body.sha=sha;
+  const r=await fetch('https://api.github.com/repos/'+CONFIG.user+'/'+CONFIG.repo+'/contents/'+path,{method:'PUT',headers:{'Authorization':'token '+depToken,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok)throw new Error('Save '+r.status);
+}
+async function uploadImage(dataUrl,filename){
+  const base64=dataUrl.split(',')[1],path='images/'+filename; let sha=null;
+  const g=await fetch('https://api.github.com/repos/'+CONFIG.user+'/'+CONFIG.repo+'/contents/'+path+'?ref='+CONFIG.branch+'&t='+Date.now(),{headers:{'Authorization':'token '+depToken}});
+  if(g.ok)sha=(await g.json()).sha;
+  const body={message:'Subir foto '+filename,content:base64,branch:CONFIG.branch}; if(sha)body.sha=sha;
+  const p=await fetch('https://api.github.com/repos/'+CONFIG.user+'/'+CONFIG.repo+'/contents/'+path,{method:'PUT',headers:{'Authorization':'token '+depToken,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!p.ok)throw new Error('No se pudo subir');
+  return 'https://raw.githubusercontent.com/'+CONFIG.user+'/'+CONFIG.repo+'/'+CONFIG.branch+'/'+path;
+}
+async function deleteImage(url){
+  if(!url||url.indexOf('raw.githubusercontent.com')<0)return;
+  const path=url.replace('https://raw.githubusercontent.com/'+CONFIG.user+'/'+CONFIG.repo+'/'+CONFIG.branch+'/','');
+  const g=await fetch('https://api.github.com/repos/'+CONFIG.user+'/'+CONFIG.repo+'/contents/'+path+'?ref='+CONFIG.branch+'&t='+Date.now(),{headers:{'Authorization':'token '+depToken}});
+  if(!g.ok)return; const sha=(await g.json()).sha;
+  await fetch('https://api.github.com/repos/'+CONFIG.user+'/'+CONFIG.repo+'/contents/'+path,{method:'DELETE',headers:{'Authorization':'token '+depToken,'Content-Type':'application/json'},body:JSON.stringify({message:'Eliminar foto',sha,branch:CONFIG.branch})});
+}
+async function addLog(action,details){
+  try{let l=await apiGet('data/logs.json')||[];
+    l.unshift({id:Date.now(),date:new Date().toLocaleString('es-CU'),user:currentUser||'Dependiente',action,details});
+    if(l.length>100)l=l.slice(0,100);
+    await apiPut('data/logs.json',l,'Log: '+action);
+  }catch(e){console.error(e);}
+}
+async function saveProducts(msg){await apiPut('data/products.json',products,msg);await addLog(msg,products.productos.length+' productos en catálogo');}
 
-  // === OJITO CONTRASEÑA ===
-  function setupEye(inputId, eyeId) {
-    const inp = $(inputId), eye = $(eyeId);
-    if (!inp || !eye) return;
-    eye.addEventListener('click', () => {
-      if (inp.type === 'password') { inp.type = 'text'; eye.textContent = '🙈'; }
-      else { inp.type = 'password'; eye.textContent = '👁'; }
-    });
-  }
-  setupEye('token-input', 'token-eye');
-  setupEye('login-pass', 'login-eye');
-
-  // === UTILS ===
-  function notify(msg, type) {
-    const t = document.createElement('div');
-    t.className = 'global-toast ' + (type||'success');
-    t.innerHTML = '<span>'+(type==='error'?'⚠':'✓')+'</span><span>'+msg+'</span>';
-    document.body.appendChild(t);
-    setTimeout(() => t.remove(), 3500);
-  }
-
-  function showStatus(el, msg, type) {
-    if (!el) return;
-    el.className = 'status-msg ' + type;
-    el.textContent = msg;
-    el.hidden = false;
-    setTimeout(() => { el.textContent=''; el.className=''; el.hidden=true; }, 5000);
-  }
-
-  async function sha256(msg) {
-    const buf = new TextEncoder().encode(msg);
-    const hash = await crypto.subtle.digest('SHA-256', buf);
-    return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2,'0')).join('');
-  }
-
-  async function apiGet(path) {
-    const res = await fetch('https://api.github.com/repos/'+CONFIG.user+'/'+CONFIG.repo+'/contents/'+path+'?ref='+CONFIG.branch+'&t='+Date.now(), {headers:{'Authorization':'token '+depToken}});
-    if (res.status === 404) return null;
-    if (!res.ok) throw new Error('API '+res.status);
-    const data = await res.json();
-    return JSON.parse(decodeURIComponent(escape(atob(data.content))));
-  }
-
-  async function apiPut(path, content, message) {
-    let sha = null;
-    const ex = await fetch('https://api.github.com/repos/'+CONFIG.user+'/'+CONFIG.repo+'/contents/'+path+'?ref='+CONFIG.branch, {headers:{'Authorization':'token '+depToken}});
-    if (ex.ok) sha = (await ex.json()).sha;
-    const body = {message, content:btoa(unescape(encodeURIComponent(JSON.stringify(content,null,2)))), branch:CONFIG.branch};
-    if (sha) body.sha = sha;
-    const res = await fetch('https://api.github.com/repos/'+CONFIG.user+'/'+CONFIG.repo+'/contents/'+path, {method:'PUT',headers:{'Authorization':'token '+depToken,'Content-Type':'application/json'},body:JSON.stringify(body)});
-    if (!res.ok) throw new Error('Save failed');
-  }
-
-  async function uploadImage(dataUrl, filename) {
-    const base64 = dataUrl.split(',')[1];
-    const path = 'images/'+filename;
-    let sha = null;
-    const gr = await fetch('https://api.github.com/repos/'+CONFIG.user+'/'+CONFIG.repo+'/contents/'+path+'?ref='+CONFIG.branch+'&t='+Date.now(), {headers:{'Authorization':'token '+depToken}});
-    if (gr.ok) sha = (await gr.json()).sha;
-    const body = {message:'Subir foto '+filename, content:base64, branch:CONFIG.branch};
-    if (sha) body.sha = sha;
-    const pr = await fetch('https://api.github.com/repos/'+CONFIG.user+'/'+CONFIG.repo+'/contents/'+path, {method:'PUT',headers:{'Authorization':'token '+depToken,'Content-Type':'application/json'},body:JSON.stringify(body)});
-    if (!pr.ok) throw new Error('No se pudo subir');
-    return 'https://raw.githubusercontent.com/'+CONFIG.user+'/'+CONFIG.repo+'/'+CONFIG.branch+'/'+path;
-  }
-
-  async function deleteImage(url) {
-    if (!url || !url.includes('raw.githubusercontent.com')) return;
-    const path = url.replace('https://raw.githubusercontent.com/'+CONFIG.user+'/'+CONFIG.repo+'/'+CONFIG.branch+'/','');
-    const gr = await fetch('https://api.github.com/repos/'+CONFIG.user+'/'+CONFIG.repo+'/contents/'+path+'?ref='+CONFIG.branch+'&t='+Date.now(), {headers:{'Authorization':'token '+depToken}});
-    if (!gr.ok) return;
-    const sha = (await gr.json()).sha;
-    await fetch('https://api.github.com/repos/'+CONFIG.user+'/'+CONFIG.repo+'/contents/'+path, {method:'DELETE',headers:{'Authorization':'token '+depToken,'Content-Type':'application/json'},body:JSON.stringify({message:'Eliminar foto',sha,branch:CONFIG.branch})});
-  }
-
-  async function addLog(action, details) {
-    try {
-      let l = await apiGet('data/logs.json') || [];
-      l.unshift({id:Date.now(), date:new Date().toLocaleString('es-CU'), user:currentUser||'Dependiente', action, details});
-      if (l.length > 100) l = l.slice(0,100);
-      await apiPut('data/logs.json', l, 'Log: '+action);
-    } catch(e) { console.error(e); }
-  }
-
-  // === FLUJO: INSTALAR → TOKEN → LOGIN → APP ===
-  const isInstalled = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-
-  async function startFlow() {
-    if (!isInstalled) {
-      $('install-screen').hidden = false;
-      return;
-    }
-    $('install-screen').hidden = true;
-
-    if (!depToken) {
-      $('token-screen').hidden = false;
-      return;
-    }
-
-    // Validar token
-    const tr = await fetch('https://api.github.com/user', {headers:{'Authorization':'token '+depToken}});
-    if (!tr.ok) {
-      localStorage.removeItem('dep_github_token');
-      depToken = '';
-      $('token-screen').hidden = false;
-      return;
-    }
-    $('token-screen').hidden = true;
-
-    if (!currentUser) {
-      $('login-screen').hidden = false;
-      return;
-    }
-
-    // Verificar usuario sigue existiendo
-    try {
-      const users = await apiGet('data/users.json') || [];
-      const exists = users.find(u => u.username === currentUser);
-      if (!exists) {
-        localStorage.removeItem('dep_session');
-        currentUser = null;
-        $('banned-screen').hidden = false;
-        return;
-      }
-      $('login-screen').hidden = true;
-      $('app-content').hidden = false;
-      $('session-name').textContent = currentUser;
-      await loadProducts();
-    } catch(e) { notify('Error de conexión','error'); }
-  }
-
-  // Guardar token
-  $('btn-save-token').addEventListener('click', async () => {
-    const t = $('token-input').value.trim();
-    if (!t) return showStatus($('token-status'),'Escribe el token','error');
-    const r = await fetch('https://api.github.com/user', {headers:{'Authorization':'token '+t}});
-    if (r.ok) {
-      depToken = t;
-      localStorage.setItem('dep_github_token', t);
-      notify('Token guardado');
-      $('token-screen').hidden = true;
-      $('login-screen').hidden = false;
-    } else {
-      showStatus($('token-status'),'Token inválido','error');
-    }
-  });
-
-  // Login
-  $('btn-login').addEventListener('click', async () => {
-    const user = $('login-user').value.trim().toLowerCase();
-    const pass = $('login-pass').value;
-    if (!user || !pass) return showStatus($('login-status'),'Completa los campos','error');
-    try {
-      const users = await apiGet('data/users.json') || [];
-      const hash = await sha256(pass);
-      const valid = users.find(u => u.username === user && u.password === hash);
-      if (valid) {
-        currentUser = user;
-        localStorage.setItem('dep_session', user);
-        $('login-screen').hidden = true;
-        $('app-content').hidden = false;
-        $('session-name').textContent = user;
-        notify('Bienvenido, ' + user);
-        await loadProducts();
-      } else {
-        showStatus($('login-status'),'Usuario o contraseña incorrectos','error');
-      }
-    } catch(e) { showStatus($('login-status'),'Error de conexión','error'); }
-  });
-
-  // Cerrar sesión
-  $('btn-logout').addEventListener('click', () => {
-    localStorage.removeItem('dep_session');
-    currentUser = null;
-    $('app-content').hidden = true;
-    $('login-screen').hidden = false;
-    $('login-user').value = '';
-    $('login-pass').value = '';
-    notify('Sesión cerrada');
-  });
-
-  // Volver desde banned
-  $('btn-back-login').addEventListener('click', () => {
-    $('banned-screen').hidden = true;
-    $('login-screen').hidden = false;
-  });
-
-  // === TABS ===
-  document.querySelectorAll('.tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-      tab.classList.add('active');
-      $('tab-'+tab.dataset.tab).classList.add('active');
-      if (tab.dataset.tab==='edit') renderEditList();
-      if (editFormOpen) closeEditForm();
-    });
-  });
-
-  // === FOTOS ===
-  function renderPhotos(arr, carousel, counter, saveBtn) {
-    counter.textContent = arr.length+' / '+MAX_PHOTOS+' fotos';
-    const pending = arr.filter(p=>p.startsWith('data:')).length;
-    let html = arr.map((url,i) => {
-      const up = url.startsWith('data:');
-      return '<div class="photo-item'+(up?' photo-uploading':'')+'"><span class="photo-order">'+(i+1)+'</span><img src="'+url+'"><div class="photo-controls"><button class="photo-ctrl-btn" data-up="'+i+'" '+(i===0?'disabled':'')+'>↑</button><button class="photo-ctrl-btn" data-down="'+i+'" '+(i===arr.length-1?'disabled':'')+'>↓</button></div><button class="photo-remove" data-rm="'+i+'">✕</button>'+(up?'<div class="photo-spinner"></div>':'')+'</div>';
-    }).join('');
-    if (pending > 0) {
-      const pct = Math.round(((arr.length-pending)/arr.length)*100);
-      html += '<div class="upload-progress-bar"><div class="upload-progress-fill" style="width:'+pct+'%"></div></div>';
-      html += '<div class="upload-status">Subiendo '+(arr.length-pending)+' de '+arr.length+' ('+pct+'%)</div>';
-    }
-    carousel.innerHTML = html;
-    if (saveBtn) saveBtn.disabled = pending > 0;
-  }
-
-  function bindPhotoEvents(arr, carousel, renderFn) {
-    carousel.querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', async () => {
-      const i = parseInt(b.dataset.rm); const url = arr[i];
-      arr.splice(i,1); renderFn();
-      if (url && url.includes('raw.githubusercontent.com')) { try { await deleteImage(url); notify('Foto eliminada'); } catch(e){} }
-    }));
-    carousel.querySelectorAll('[data-up]').forEach(b => b.addEventListener('click', () => { const i=parseInt(b.dataset.up); if(i>0){const t=arr[i-1];arr[i-1]=arr[i];arr[i]=t;renderFn();} }));
-    carousel.querySelectorAll('[data-down]').forEach(b => b.addEventListener('click', () => { const i=parseInt(b.dataset.down); if(i<arr.length-1){const t=arr[i+1];arr[i+1]=arr[i];arr[i]=t;renderFn();} }));
-  }
-
-  function renderAddPhotos() { renderPhotos(addPhotos,$('add-photo-carousel'),$('add-photo-counter'),$('add-save')); bindPhotoEvents(addPhotos,$('add-photo-carousel'),renderAddPhotos); }
-  function renderEditPhotos() { renderPhotos(editPhotos,$('edit-photo-carousel'),$('edit-photo-counter'),$('edit-save')); bindPhotoEvents(editPhotos,$('edit-photo-carousel'),renderEditPhotos); }
-
-  $('add-image').addEventListener('change', e => {
-    const files = Array.from(e.target.files); const rem = MAX_PHOTOS - addPhotos.length;
-    files.slice(0,rem).forEach(file => {
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const idx = addPhotos.length; addPhotos[idx] = ev.target.result; renderAddPhotos();
-        uploadImage(ev.target.result,'prod-'+Date.now()+'-'+idx+'.jpg').then(url => { addPhotos[idx]=url; renderAddPhotos(); if(!addPhotos.some(p=>p.startsWith('data:'))) notify('✓ Fotos subidas'); }).catch(err => { notify('Error: '+err.message,'error'); addPhotos.splice(idx,1); renderAddPhotos(); });
-      };
-      reader.readAsDataURL(file);
-    });
-    e.target.value = '';
-  });
-
-  $('edit-image').addEventListener('change', e => {
-    const files = Array.from(e.target.files); const rem = MAX_PHOTOS - editPhotos.length;
-    files.slice(0,rem).forEach(file => {
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const idx = editPhotos.length; editPhotos[idx] = ev.target.result; renderEditPhotos();
-        uploadImage(ev.target.result,'prod-'+Date.now()+'-'+idx+'.jpg').then(url => { editPhotos[idx]=url; renderEditPhotos(); if(!editPhotos.some(p=>p.startsWith('data:'))) notify('✓ Fotos subidas'); }).catch(err => { notify('Error: '+err.message,'error'); editPhotos.splice(idx,1); renderEditPhotos(); });
-      };
-      reader.readAsDataURL(file);
-    });
-    e.target.value = '';
-  });
-
-  // === PRODUCTOS ===
-  async function loadProducts() {
-    try { products = await apiGet('data/products.json'); if(!products) products={productos:[]}; notify('Catálogo cargado'); } catch(e) { notify('Error cargando','error'); }
-  }
-
-  async function saveProducts(msg) {
-    await apiPut('data/products.json', products, msg);
-    await addLog(msg, products.productos.length+' productos');
-  }
-
-  $('add-save').addEventListener('click', async () => {
-    if (addPhotos.some(p=>p.startsWith('data:'))) return notify('Espera las fotos','error');
-    const name=$('add-name').value.trim(), price=parseFloat($('add-price').value), cat=$('add-cat').value;
-    if (!name||!price||!cat) return showStatus($('add-status'),'Faltan datos','error');
-    products.productos.push({id:'prod-'+Date.now(), nombre:name, precio:price, precio_anterior:parseFloat($('add-old-price').value)||null, categoria:cat, disponible:$('add-avail').value==='true', descripcion:$('add-desc').value.trim(), fotos:[...addPhotos], foto:addPhotos[0]||'', destacado:false});
-    await saveProducts('Dependiente creó: '+name);
-    notify('✓ "'+name+'" agregado');
-    $('add-name').value='';$('add-price').value='';$('add-old-price').value='';$('add-cat').value='';$('add-desc').value='';
-    addPhotos=[]; renderAddPhotos();
-  });
-
-  function renderEditList() {
-    const list=$('edit-product-list');
-    if(!products.productos.length){list.innerHTML='<p class="muted">Sin productos</p>';return;}
-    list.innerHTML=products.productos.map((p,i)=>{const ph=Array.isArray(p.fotos)&&p.fotos.length?p.fotos[0]:(p.foto||'');return '<div class="list-item"><div class="list-thumb">'+(ph?'<img src="'+ph+'">':'')+'</div><div class="list-info"><h4>'+p.nombre+'</h4><p>'+p.precio+' USD · '+p.categoria+'</p></div><div class="list-actions"><button class="btn azul btn-small" data-edit="'+i+'">✏️</button><button class="btn danger btn-small" data-del="'+i+'">🗑</button></div></div>';}).join('');
-    list.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>openEditForm(parseInt(b.dataset.edit))));
-    list.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{pendingDelete=parseInt(b.dataset.del);$('modal-text').textContent='Se eliminará "'+products.productos[pendingDelete].nombre+'".';$('delete-modal').classList.add('show');}));
-  }
-
-  function openEditForm(i) {
-    const p=products.productos[i];
-    $('edit-id').value=i; $('edit-label').textContent=p.nombre;
-    $('edit-name').value=p.nombre; $('edit-price').value=p.precio;
-    $('edit-old-price').value=p.precio_anterior||''; $('edit-cat').value=p.categoria;
-    $('edit-avail').value=p.disponible.toString(); $('edit-desc').value=p.descripcion||'';
-    editPhotos=Array.isArray(p.fotos)?[...p.fotos]:(p.foto?[p.foto]:[]);
-    renderEditPhotos();
-    $('edit-list-view').hidden=true; $('edit-form-view').hidden=false;
-    editFormOpen=true; history.pushState({editForm:true},''); window.scrollTo(0,0);
-  }
-
-  function closeEditForm() { $('edit-form-view').hidden=true; $('edit-list-view').hidden=false; editPhotos=[]; editFormOpen=false; }
-
-  $('edit-back').addEventListener('click',()=>{closeEditForm();if(window.history.state&&window.history.state.editForm)history.back();});
-
-  $('edit-save').addEventListener('click', async () => {
-    if(editPhotos.some(p=>p.startsWith('data:'))) return notify('Espera las fotos','error');
-    const name=$('edit-name').value.trim(), price=parseFloat($('edit-price').value), cat=$('edit-cat').value, idx=parseInt($('edit-id').value);
-    if(!name||!price||!cat) return showStatus($('edit-status'),'Faltan datos','error');
-    const p=products.productos[idx];
-    products.productos[idx]={id:p.id,nombre:name,precio:price,precio_anterior:parseFloat($('edit-old-price').value)||null,categoria:cat,disponible:$('edit-avail').value==='true',descripcion:$('edit-desc').value.trim(),fotos:[...editPhotos],foto:editPhotos[0]||'',destacado:false};
-    await saveProducts('Dependiente editó: '+name);
-    notify('✓ "'+name+'" actualizado');
-    closeEditForm();
-  });
-
-  $('modal-cancel').addEventListener('click',()=>$('delete-modal').classList.remove('show'));
-  $('delete-modal').addEventListener('click',e=>{if(e.target===$('delete-modal'))$('delete-modal').classList.remove('show');});
-
-  $('modal-confirm').addEventListener('click', async () => {
-    $('delete-modal').classList.remove('show');
-    if(pendingDelete!==null){
-      const p=products.productos[pendingDelete];
-      const photos=Array.isArray(p.fotos)?p.fotos:(p.foto?[p.foto]:[]);
-      for(const url of photos){try{await deleteImage(url);}catch(e){}}
-      products.productos.splice(pendingDelete,1);
-      await saveProducts('Dependiente eliminó: '+p.nombre);
-      notify('✓ Producto eliminado');
-      renderEditList();
-      pendingDelete=null;
-    }
-  });
-
-  window.addEventListener('popstate',()=>{if(editFormOpen)closeEditForm();});
-
-  startFlow();
-});
-
-// PWA
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
-let deferredPrompt;
-const installBtn = document.getElementById('install-btn');
-const installScreen = document.getElementById('install-screen');
-const installHint = document.getElementById('install-hint');
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt=e; installBtn.disabled=false; installBtn.textContent='📲 Instalar aplicación'; });
-installBtn.addEventListener('click', async () => {
-  if(!deferredPrompt){installHint.textContent='Menú del navegador → "Agregar a pantalla de inicio"';return;}
-  deferredPrompt.prompt();
-  const r=await deferredPrompt.userChoice;
-  if(r.outcome==='accepted'){installBtn.textContent='⏳ Instalando...';installBtn.disabled=true;}
+/* ---------- PORTAL / BLOQUEO ---------- */
+const MODES=['(display-mode: standalone)','(display-mode: fullscreen)','(display-mode: minimal-ui)','(display-mode: window-controls-overlay)'];
+function isApp(){return MODES.some(q=>window.matchMedia(q).matches)||navigator.standalone===true;}
+const SCREENS=['gate-install','gate-locked','screen-token','screen-login','screen-banned','app'];
+function hideAll(){SCREENS.forEach(id=>$(id).hidden=true);}
+async function detectInstalled(){
+  if(localStorage.getItem(INSTALLED_KEY)==='1')return true;
+  if(navigator.getInstalledRelatedApps){try{const a=await navigator.getInstalledRelatedApps();if(a&&a.length){localStorage.setItem(INSTALLED_KEY,'1');return true;}}catch(e){}}
+  return false;
+}
+function showLocked(celebrate){
+  hideAll(); $('gate-locked').hidden=false;
+  $('locked-title').innerHTML=celebrate?'Aplicación <em>instalada</em>':'Ya está <em>instalada</em>';
+  $('locked-sub').textContent=celebrate
+    ? 'Listo. A partir de ahora todo se hace desde la aplicación, no desde el navegador.'
+    : 'Esta aplicación ya vive en tu teléfono. El navegador no puede usarla.';
+  document.body.classList.add('lock');
+}
+async function route(){
+  if(isApp()){document.body.classList.remove('lock');hideAll();await appFlow();return;}
+  const inst=await detectInstalled();
+  if(inst){showLocked(false);}else{hideAll();$('gate-install').hidden=false;document.body.classList.remove('lock');}
+}
+function chip(state,text){$('install-chip').dataset.s=state;$('chip-text').textContent=text;}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('install-btn').disabled=false;$('install-btn').textContent='📲 Instalar aplicación';chip('ready','Listo para instalar');});
+$('install-btn').addEventListener('click',async()=>{
+  if(!deferredPrompt){$('install-help').classList.add('open');return;}
+  $('install-btn').disabled=true;$('install-btn').textContent='⏳ Instalando…';chip('wait','Instalando…');
+  try{deferredPrompt.prompt();const r=await deferredPrompt.userChoice;
+    if(r.outcome!=='accepted'){$('install-btn').disabled=false;$('install-btn').textContent='📲 Instalar aplicación';chip('ready','Listo para instalar');}
+  }catch(e){$('install-btn').disabled=false;chip('ready','Listo para instalar');}
   deferredPrompt=null;
 });
-window.addEventListener('appinstalled', () => {
-  installScreen.hidden = true;
-  document.getElementById('token-screen').hidden = false;
+window.addEventListener('appinstalled',()=>{localStorage.setItem(INSTALLED_KEY,'1');chip('done','Instalada');showLocked(true);});
+$('install-help-btn').addEventListener('click',()=>$('install-help').classList.toggle('open'));
+$('locked-help-btn').addEventListener('click',()=>$('locked-help').classList.toggle('open'));
+$('locked-reset').addEventListener('click',async()=>{localStorage.removeItem(INSTALLED_KEY);$('gate-locked').hidden=true;$('gate-install').hidden=false;document.body.classList.remove('lock');const inst=await detectInstalled();if(inst)showLocked(false);});
+setTimeout(()=>{if(!deferredPrompt&&$('gate-install').hidden===false){chip('wait','Usa el menú de Chrome');$('install-help').classList.add('open');}},5000);
+MODES.forEach(q=>{const m=window.matchMedia(q);const h=()=>{if(m.matches)route();};if(m.addEventListener)m.addEventListener('change',h);});
+document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&!isApp()&&$('gate-install').hidden===false){if(await detectInstalled())showLocked(false);}});
+
+/* ---------- flujo interno (solo app instalada) ---------- */
+async function appFlow(){
+  if(!depToken){$('screen-token').hidden=false;return;}
+  const tr=await fetch('https://api.github.com/user',{headers:{'Authorization':'token '+depToken}}).catch(()=>null);
+  if(!tr||!tr.ok){localStorage.removeItem('dep_github_token');depToken='';$('screen-token').hidden=false;return;}
+  if(!currentUser){$('screen-login').hidden=false;return;}
+  try{
+    const users=await apiGet('data/users.json')||[];
+    if(!users.some(u=>u.username===currentUser)){localStorage.removeItem('dep_session');currentUser=null;$('screen-banned').hidden=false;return;}
+    enterApp();
+  }catch(e){$('screen-login').hidden=false;notify('Error de conexión','error');}
+}
+function enterApp(){
+  if(!isApp()){route();return;}
+  hideAll();$('app').hidden=false;$('session-name').textContent=currentUser;loadProducts();
+}
+$('btn-save-token').addEventListener('click',async()=>{
+  const t=$('token-input').value.trim(); if(!t)return showStatus($('token-status'),'Escribe el token','error');
+  const r=await fetch('https://api.github.com/user',{headers:{'Authorization':'token '+t}}).catch(()=>null);
+  if(r&&r.ok){depToken=t;localStorage.setItem('dep_github_token',t);notify('Token guardado');$('screen-token').hidden=true;$('screen-login').hidden=false;}
+  else showStatus($('token-status'),'Token inválido','error');
 });
+$('btn-login').addEventListener('click',async()=>{
+  const u=$('login-user').value.trim().toLowerCase(),p=$('login-pass').value;
+  if(!u||!p)return showStatus($('login-status'),'Completa los campos','error');
+  try{
+    const users=await apiGet('data/users.json')||[];const h=await sha256(p);
+    if(users.some(x=>x.username===u&&x.password===h)){currentUser=u;localStorage.setItem('dep_session',u);notify('Bienvenido, '+u);enterApp();}
+    else showStatus($('login-status'),'Usuario o contraseña incorrectos','error');
+  }catch(e){showStatus($('login-status'),'Error de conexión','error');}
+});
+$('login-pass').addEventListener('keydown',e=>{if(e.key==='Enter')$('btn-login').click();});
+$('btn-back-login').addEventListener('click',()=>{$('screen-banned').hidden=true;$('screen-login').hidden=false;});
+$('btn-logout').addEventListener('click',()=>{localStorage.removeItem('dep_session');currentUser=null;$('app').hidden=true;$('screen-login').hidden=false;$('login-user').value='';$('login-pass').value='';notify('Sesión cerrada');});
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+  tab.classList.add('active');$('tab-'+tab.dataset.tab).classList.add('active');
+  if(tab.dataset.tab==='edit')renderEditList();
+  if(editFormOpen)closeEditForm();
+}));
+
+/* ---------- fotos ---------- */
+function renderPhotos(arr,car,cnt,btn){
+  cnt.textContent=arr.length+' / '+MAX_PHOTOS+' fotos';
+  const pend=arr.filter(p=>p.indexOf('data:')===0).length;
+  let html=arr.map((url,i)=>{const up=url.indexOf('data:')===0;
+    return '<div class="photo-item'+(up?' photo-uploading':'')+'"><span class="photo-order">'+(i+1)+'</span><img src="'+url+'" alt="Foto '+(i+1)+'"><div class="photo-controls"><button class="photo-ctrl-btn" data-up="'+i+'" '+(i===0?'disabled':'')+'>↑</button><button class="photo-ctrl-btn" data-down="'+i+'" '+(i===arr.length-1?'disabled':'')+'>↓</button></div><button class="photo-remove" data-rm="'+i+'">✕</button>'+(up?'<div class="photo-spinner"></div>':'')+'</div>';}).join('');
+  if(pend>0){const pct=Math.round(((arr.length-pend)/arr.length)*100);
+    html+='<div style="flex:0 0 100%"><div class="upload-progress-bar"><div class="upload-progress-fill" style="width:'+pct+'%"></div></div><div class="upload-status">Subiendo '+(arr.length-pend)+' de '+arr.length+' ('+pct+'%)</div></div>';}
+  car.innerHTML=html; if(btn)btn.disabled=pend>0;
+}
+function bindPhotos(arr,car,fn){
+  car.querySelectorAll('[data-rm]').forEach(b=>b.addEventListener('click',async()=>{
+    const i=+b.dataset.rm,url=arr[i];arr.splice(i,1);fn();
+    if(url&&url.indexOf('raw.githubusercontent.com')>=0){try{await deleteImage(url);notify('Foto eliminada del servidor');}catch(e){}}
+  }));
+  car.querySelectorAll('[data-up]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.up;if(i>0){const t=arr[i-1];arr[i-1]=arr[i];arr[i]=t;fn();}}));
+  car.querySelectorAll('[data-down]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.down;if(i<arr.length-1){const t=arr[i+1];arr[i+1]=arr[i];arr[i]=t;fn();}}));
+}
+function renderAddPhotos(){renderPhotos(addPhotos,$('add-photo-carousel'),$('add-photo-counter'),$('add-save'));bindPhotos(addPhotos,$('add-photo-carousel'),renderAddPhotos);}
+function renderEditPhotos(){renderPhotos(editPhotos,$('edit-photo-carousel'),$('edit-photo-counter'),$('edit-save'));bindPhotos(editPhotos,$('edit-photo-carousel'),renderEditPhotos);}
+function hookUpload(inputId,arr,fn){
+  $(inputId).addEventListener('change',e=>{
+    const files=Array.from(e.target.files),rem=MAX_PHOTOS-arr.length;
+    files.slice(0,rem).forEach(file=>{
+      const rd=new FileReader();
+      rd.onload=ev=>{const idx=arr.length;arr[idx]=ev.target.result;fn();
+        uploadImage(ev.target.result,'prod-'+Date.now()+'-'+idx+'.jpg').then(url=>{arr[idx]=url;fn();if(!arr.some(p=>p.indexOf('data:')===0))notify('Todas las fotos subidas');})
+        .catch(err=>{notify('Error: '+err.message,'error');arr.splice(idx,1);fn();});};
+      rd.readAsDataURL(file);
+    });
+    e.target.value='';
+  });
+}
+hookUpload('add-image',addPhotos,renderAddPhotos);
+hookUpload('edit-image',editPhotos,renderEditPhotos);
+
+/* ---------- catálogo ---------- */
+async function loadProducts(){
+  try{const d=await apiGet('data/products.json');products=d&&d.productos?d:{tienda:{},productos:[]};fillCats();renderEditList();notify('Catálogo cargado ('+products.productos.length+')');}
+  catch(e){notify('Error cargando catálogo','error');}
+}
+function fillCats(){
+  const cats=[...new Set(products.productos.map(p=>p.categoria).filter(Boolean))].sort();
+  const sel=$('fcat'),cur=sel.value;
+  sel.innerHTML='<option value="">Todas las categorías</option>'+cats.map(c=>'<option>'+c+'</option>').join('');
+  if(cats.indexOf(cur)>=0)sel.value=cur;
+}
+function photosOf(p){return Array.isArray(p.fotos)&&p.fotos.length?p.fotos:(p.foto?[p.foto]:[]);}
+function renderEditList(){
+  const list=$('edit-product-list');
+  let view=products.productos.map((p,i)=>({p,i}));
+  const q=filters.q.toLowerCase();
+  if(q)view=view.filter(o=>(o.p.nombre||'').toLowerCase().includes(q)||(o.p.categoria||'').toLowerCase().includes(q));
+  if(filters.cat)view=view.filter(o=>o.p.categoria===filters.cat);
+  const s=filters.sort;
+  view.sort((a,b)=>s==='az'?a.p.nombre.localeCompare(b.p.nombre):s==='za'?b.p.nombre.localeCompare(a.p.nombre):s==='pl'?a.p.precio-b.p.precio:s==='ph'?b.p.precio-a.p.precio:b.i-a.i);
+  $('list-count').textContent=view.length+' de '+products.productos.length+' productos';
+  if(!view.length){list.innerHTML='<p class="muted">No hay resultados.</p>';return;}
+  list.innerHTML=view.map(o=>{const p=o.p,ph=photosOf(p)[0]||'';
+    return '<div class="list-item"><div class="list-thumb" data-lb="'+o.i+'">'+(ph?'<img src="'+ph+'" alt="">':'📷')+'</div><div class="list-info"><h4>'+p.nombre+(p.disponible?'':'<span class="tagoff">AGOTADO</span>')+'</h4><p>'+p.precio+' USD · '+(p.categoria||'—')+' · '+photosOf(p).length+' foto(s)</p></div><div class="list-actions"><button class="btn azul btn-small" data-edit="'+o.i+'">✏️</button><button class="btn danger btn-small" data-del="'+o.i+'">🗑</button></div></div>';}).join('');
+  list.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>openEditForm(+b.dataset.edit)));
+  list.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{pendingDelete=+b.dataset.del;$('modal-text').textContent='Se eliminará "'+products.productos[pendingDelete].nombre+'".';$('delete-modal').classList.add('show');}));
+  list.querySelectorAll('[data-lb]').forEach(b=>b.addEventListener('click',()=>{const ph=photosOf(products.productos[+b.dataset.lb]);if(ph.length)openLb(ph,0);else notify('Este producto no tiene fotos','error');}));
+}
+$('q').addEventListener('input',e=>{filters.q=e.target.value;renderEditList();});
+$('fcat').addEventListener('change',e=>{filters.cat=e.target.value;renderEditList();});
+$('sort').addEventListener('change',e=>{filters.sort=e.target.value;renderEditList();});
+
+$('add-save').addEventListener('click',async()=>{
+  if(addPhotos.some(p=>p.indexOf('data:')===0))return notify('Espera a que suban las fotos','error');
+  const name=$('add-name').value.trim(),price=parseFloat($('add-price').value),cat=$('add-cat').value;
+  if(!name||!price||!cat)return showStatus($('add-status'),'Completa nombre, precio y categoría','error');
+  $('add-save').disabled=true;
+  try{
+    products.productos.push({id:'prod-'+Date.now(),nombre:name,precio:price,precio_anterior:parseFloat($('add-old-price').value)||null,categoria:cat,disponible:$('add-avail').value==='true',descripcion:$('add-desc').value.trim(),fotos:addPhotos.slice(),foto:addPhotos[0]||'',destacado:false});
+    await saveProducts('Dependiente creó: '+name);
+    notify('"'+name+'" agregado');
+    ['add-name','add-price','add-old-price','add-desc'].forEach(id=>$(id).value='');
+    $('add-cat').value='';$('add-avail').value='true';addPhotos=[];renderAddPhotos();fillCats();
+  }catch(e){notify('Error al guardar','error');}
+  $('add-save').disabled=false;
+});
+function openEditForm(i){
+  const p=products.productos[i];
+  $('edit-id').value=i;$('edit-label').textContent=p.nombre;
+  $('edit-name').value=p.nombre;$('edit-price').value=p.precio;$('edit-old-price').value=p.precio_anterior||'';
+  $('edit-cat').value=p.categoria;$('edit-avail').value=String(p.disponible);$('edit-desc').value=p.descripcion||'';
+  editPhotos=photosOf(p).slice();renderEditPhotos();
+  $('edit-list-view').hidden=true;$('edit-form-view').hidden=false;editFormOpen=true;
+  history.pushState({editForm:true},'');window.scrollTo(0,0);
+}
+function closeEditForm(){$('edit-form-view').hidden=true;$('edit-list-view').hidden=false;editPhotos=[];editFormOpen=false;renderEditList();}
+$('edit-back').addEventListener('click',()=>{closeEditForm();if(history.state&&history.state.editForm)history.back();});
+$('edit-save').addEventListener('click',async()=>{
+  if(editPhotos.some(p=>p.indexOf('data:')===0))return notify('Espera a que suban las fotos','error');
+  const name=$('edit-name').value.trim(),price=parseFloat($('edit-price').value),cat=$('edit-cat').value,i=+$('edit-id').value;
+  if(!name||!price||!cat)return showStatus($('edit-status'),'Completa nombre, precio y categoría','error');
+  $('edit-save').disabled=true;
+  try{
+    const p=products.productos[i];
+    products.productos[i]={id:p.id,nombre:name,precio:price,precio_anterior:parseFloat($('edit-old-price').value)||null,categoria:cat,disponible:$('edit-avail').value==='true',descripcion:$('edit-desc').value.trim(),fotos:editPhotos.slice(),foto:editPhotos[0]||'',destacado:false};
+    await saveProducts('Dependiente editó: '+name);
+    notify('"'+name+'" actualizado');fillCats();closeEditForm();
+  }catch(e){notify('Error al guardar','error');}
+  $('edit-save').disabled=false;
+});
+
+/* ---------- borrar + deshacer ---------- */
+async function finalizeUndo(){
+  if(!undoStash)return; const s=undoStash; undoStash=null; clearTimeout(undoTimer);
+  for(const u of photosOf(s.product)){try{await deleteImage(u);}catch(e){}}
+}
+$('modal-cancel').addEventListener('click',()=>$('delete-modal').classList.remove('show'));
+$('delete-modal').addEventListener('click',e=>{if(e.target===$('delete-modal'))$('delete-modal').classList.remove('show');});
+$('modal-confirm').addEventListener('click',async()=>{
+  $('delete-modal').classList.remove('show');
+  if(pendingDelete===null)return;
+  const i=pendingDelete;pendingDelete=null;
+  await finalizeUndo();
+  const p=products.productos[i];
+  undoStash={product:p,index:i};
+  products.productos.splice(i,1);renderEditList();fillCats();
+  try{await saveProducts('Dependiente eliminó: '+p.nombre);}catch(e){notify('Error al eliminar','error');return;}
+  notify('"'+p.nombre+'" eliminado','success',{label:'Deshacer',fn:async()=>{
+    clearTimeout(undoTimer);const s=undoStash;undoStash=null;if(!s)return;
+    products.productos.splice(s.index,0,s.product);renderEditList();fillCats();
+    try{await saveProducts('Restaurado: '+s.product.nombre);notify('Producto restaurado');}catch(e){notify('Error al restaurar','error');}
+  }});
+  clearTimeout(undoTimer);undoTimer=setTimeout(finalizeUndo,8200);
+});
+
+/* ---------- lightbox ---------- */
+function openLb(ph,i){lb.photos=ph;lb.i=i;paintLb();$('lightbox').hidden=false;document.body.classList.add('lock');}
+function paintLb(){$('lb-img').src=lb.photos[lb.i];$('lb-count').textContent=(lb.i+1)+' / '+lb.photos.length;$('lb-prev').style.visibility=lb.i>0?'visible':'hidden';$('lb-next').style.visibility=lb.i<lb.photos.length-1?'visible':'hidden';}
+function closeLb(){$('lightbox').hidden=true;document.body.classList.remove('lock');}
+$('lb-close').addEventListener('click',closeLb);
+$('lb-overlay').addEventListener('click',closeLb);
+$('lb-prev').addEventListener('click',()=>{if(lb.i>0){lb.i--;paintLb();}});
+$('lb-next').addEventListener('click',()=>{if(lb.i<lb.photos.length-1){lb.i++;paintLb();}});
+document.addEventListener('keydown',e=>{
+  if(!$('lightbox').hidden){if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')$('lb-prev').click();if(e.key==='ArrowRight')$('lb-next').click();}
+  else if(e.key==='Escape')$('delete-modal').classList.remove('show');
+});
+window.addEventListener('popstate',()=>{if(editFormOpen)closeEditForm();});
+
+renderAddPhotos();
+route();
+})();
+
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
 </body>
 </html>

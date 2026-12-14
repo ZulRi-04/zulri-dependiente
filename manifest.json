@@ -1,9 +1,22 @@
 {
+  "id": "/zulri-dependiente/",
   "name": "ZulRi Dependiente",
   "short_name": "ZulRi Dep",
-  "start_url": "./",
+  "description": "Panel de dependientes para gestionar el catálogo de ZulRi Supermarket",
+  "start_url": "/zulri-dependiente/",
+  "scope": "/zulri-dependiente/",
   "display": "standalone",
-  "background_color": "#e8e8ed",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#060a14",
   "theme_color": "#0071e3",
-  "icons": [{ "src": "logo.png", "sizes": "512x512", "type": "image/png" }]
+  "orientation": "portrait",
+  "lang": "es",
+  "icons": [
+    { "src": "/zulri-dependiente/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/zulri-dependiente/logo.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/zulri-dependiente/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "related_applications": [
+    { "platform": "webapp", "url": "https://zulri-04.github.io/zulri-dependiente/manifest.json" }
+  ]
 }
