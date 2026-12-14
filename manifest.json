@@ -7,14 +7,17 @@
   "scope": "/zulri-dependiente/",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
-  "background_color": "#060a14",
+  "background_color": "#05080f",
   "theme_color": "#0071e3",
   "orientation": "portrait",
   "lang": "es",
+  "dir": "ltr",
+  "categories": ["business", "productivity"],
+  "prefer_related_applications": false,
   "icons": [
-    { "src": "/zulri-dependiente/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/zulri-dependiente/logo.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/zulri-dependiente/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/zulri-dependiente/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/zulri-dependiente/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/zulri-dependiente/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "related_applications": [
     { "platform": "webapp", "url": "https://zulri-04.github.io/zulri-dependiente/manifest.json" }
