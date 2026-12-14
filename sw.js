@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zulri-dep-v3';
+const CACHE_NAME = 'zulri-dep-v4';
 const urlsToCache = ['./', './index.html', './manifest.json', './logo.png'];
 self.addEventListener('install', e => {
   self.skipWaiting();
