@@ -1,0 +1,9 @@
+{
+  "name": "ZulRi Dependiente",
+  "short_name": "ZulRi Dep",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#e8e8ed",
+  "theme_color": "#0071e3",
+  "icons": [{ "src": "logo.png", "sizes": "512x512", "type": "image/png" }]
+}

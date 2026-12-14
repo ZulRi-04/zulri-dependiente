@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZulRi Dependiente</title>
+<meta name="theme-color" content="#0071e3">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ZulRi Dep">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="apple-touch-icon" href="logo.png">
+<style>
+:root{--bg:#e8e8ed;--bg-soft:#f5f5f7;--bg-card:#f5f5f7;--bg-elevated:#e8e8ed;--border:rgba(0,0,0,.08);--border-strong:rgba(0,0,0,.15);--accent:#0071e3;--accent-soft:#2997ff;--text:#1d1d1f;--text-soft:#6e6e73;--text-muted:#86868b;--success:#34c759;--danger:#ff3b30;--radius:18px;--shadow:0 4px 20px rgba(0,0,0,.08);--shadow-lg:0 12px 40px rgba(0,0,0,.12);--head-h:64px;--pad:clamp(20px,5vw,40px)}
+[hidden]{display:none!important}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;font-size:14px;line-height:1.47;min-height:100vh}
+body.lock{overflow:hidden}
+.wrap{width:100%;max-width:800px;margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3{font-weight:600}
+h1{font-size:1.5rem}
+h3{font-size:1rem;margin-bottom:12px}
+.muted{color:var(--text-soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:980px;padding:10px 20px;font-size:.85rem;font-weight:500;cursor:pointer;font-family:inherit;min-height:36px;transition:all .2s}
+.btn:active{transform:scale(.96)}
+.btn.oro{background:var(--accent);color:#fff}
+.btn.azul{background:transparent;color:var(--accent);border:1px solid var(--border-strong)}
+.btn.ghost{background:transparent;color:var(--text-soft);border:1px solid var(--border)}
+.btn.danger{background:rgba(255,59,48,.1);color:var(--danger);border:1px solid rgba(255,59,48,.3)}
+.btn.grande{width:100%;padding:12px;font-size:.9rem}
+.btn-small{padding:6px 12px;font-size:.75rem;min-height:30px}
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:20px}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:.8rem;font-weight:600;color:var(--text-soft);margin-bottom:6px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:10px 12px;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg);color:var(--text);font-family:inherit;font-size:.9rem;outline:none}
+.form-group input:focus{border-color:var(--accent)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.status-msg{padding:10px 14px;border-radius:10px;margin-top:10px;font-size:.85rem}
+.status-msg.success{background:rgba(52,199,89,.1);color:var(--success)}
+.status-msg.error{background:rgba(255,59,48,.1);color:var(--danger)}
+.list-item{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.list-info h4{font-size:.9rem;font-weight:600;margin-bottom:2px}
+.list-info p{font-size:.8rem;color:var(--text-soft);margin:0}
+.list-actions{display:flex;gap:6px}
+
+/* Login */
+.login-screen{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;z-index:100}
+.login-box{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:30px;width:100%;max-width:360px;text-align:center;box-shadow:var(--shadow-lg)}
+.login-box img{width:80px;height:80px;border-radius:18px;margin-bottom:20px;object-fit:cover}
+.login-box h2{font-size:1.4rem;margin-bottom:8px}
+.login-box p{color:var(--text-soft);font-size:.9rem;margin-bottom:24px}
+.login-box input{width:100%;padding:12px;border:1px solid var(--border-strong);border-radius:10px;margin-bottom:12px;font-size:1rem}
+.forgot-link{display:block;margin-top:16px;font-size:.8rem;color:var(--accent);text-decoration:none}
+
+/* Header */
+.dep-header{padding:16px var(--pad);border-bottom:1px solid var(--border);background:var(--bg-soft);display:flex;justify-content:space-between;align-items:center}
+
+/* Toast */
+.global-toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:500;background:var(--bg-card);border:1px solid var(--border-strong);color:var(--text);padding:12px 20px;border-radius:12px;font-size:.85rem;font-weight:500;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:8px;animation:toastIn .3s}
+.global-toast.success{border-color:var(--success)}
+.global-toast.error{border-color:var(--danger)}
+@keyframes toastIn{from{transform:translate(-50%,-20px);opacity:0}}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:200;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-overlay.show{opacity:1;pointer-events:auto}
+.modal{background:var(--bg-card);border-radius:16px;padding:24px;max-width:400px;width:90%;text-align:center}
+.modal h3{margin-bottom:10px}
+.modal p{color:var(--text-soft);font-size:.9rem;margin-bottom:20px}
+.modal-actions{display:flex;gap:10px;justify-content:center}
+.modal-actions .btn{flex:1}
+</style>
+</head>
+<body>
+
+<!-- Pantalla de Login de Usuario -->
+<div class="login-screen" id="login-screen">
+  <div class="login-box">
+    <img src="logo.png" alt="ZulRi">
+    <h2>Panel Dependiente</h2>
+    <p>Ingresa tus credenciales</p>
+    <input type="text" id="login-user" placeholder="Usuario" autocomplete="off">
+    <input type="password" id="login-pass" placeholder="Contraseña">
+    <button class="btn oro grande" id="btn-login">Entrar</button>
+    <a href="https://wa.me/5353745048?text=Hola,%20soy%20dependiente%20y%20olvid%C3%A9%20mi%20contrase%C3%B1a%20del%20panel" target="_blank" class="forgot-link">¿Olvidaste tu contraseña?</a>
+    <div id="login-status" class="status-msg" hidden></div>
+  </div>
+</div>
+
+<!-- Pantalla de Token (primera vez) -->
+<div class="login-screen" id="token-screen" hidden>
+  <div class="login-box">
+    <img src="logo.png" alt="ZulRi">
+    <h2>Configuración Inicial</h2>
+    <p style="margin-bottom:16px">Necesitas el token de GitHub para guardar cambios. Pídeselo al administrador.</p>
+    <input type="password" id="dep-token-input" placeholder="Token de GitHub (ghp_...)">
+    <button class="btn oro grande" id="btn-save-token">Guardar Token</button>
+    <div id="token-status" class="status-msg" hidden></div>
+  </div>
+</div>
+
+<!-- Pantalla de Usuario Eliminado -->
+<div class="login-screen" id="banned-screen" hidden>
+  <div class="login-box">
+    <div style="font-size:3rem;margin-bottom:10px">🚫</div>
+    <h2>Sesión Cerrada</h2>
+    <p>Tu usuario ha sido eliminado del sistema. Contacta al administrador.</p>
+    <button class="btn ghost grande" id="btn-logout-banned" style="margin-top:16px">Volver al inicio</button>
+  </div>
+</div>
+
+<!-- App Principal -->
+<div id="app-content" hidden>
+  <header class="dep-header">
+    <div>
+      <h1>⚙️ ZulRi Dependiente</h1>
+      <p class="muted" style="font-size:.8rem">Sesión: <span id="session-name">...</span></p>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding-top:20px">
+    <div class="card">
+      <h3 id="form-title">➕ Agregar Producto</h3>
+      <input type="hidden" id="edit-id">
+      <div class="form-group"><label>Nombre *</label><input type="text" id="p-name"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Precio (USD) *</label><input type="number" id="p-price" step="0.01"></div>
+        <div class="form-group"><label>Precio Anterior</label><input type="number" id="p-old-price" step="0.01"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Categoría *</label>
+          <select id="p-cat">
+            <option value="">Selecciona...</option>
+            <option>Climatización</option><option>Cocina</option><option>Refrigeración</option>
+            <option>Lavado</option><option>TV</option><option>Energía</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Disponible</label>
+          <select id="p-avail"><option value="true">Sí</option><option value="false">No (Agotado)</option></select>
+        </div>
+      </div>
+      <div class="form-group"><label>Descripción</label><textarea id="p-desc" rows="2"></textarea></div>
+      <div style="display:flex;gap:10px">
+        <button class="btn oro grande" id="btn-save-prod">💾 Guardar</button>
+        <button class="btn ghost" id="btn-cancel-edit" hidden>Cancelar</button>
+      </div>
+      <div id="prod-status"></div>
+    </div>
+
+    <h3 style="margin-bottom:10px">Lista de Productos</h3>
+    <div id="product-list"><p class="muted">Cargando...</p></div>
+  </main>
+</div>
+
+<!-- Modal Eliminar -->
+<div class="modal-overlay" id="delete-modal">
+  <div class="modal">
+    <h3>¿Eliminar producto?</h3>
+    <p id="delete-modal-text">Esta acción no se puede deshacer.</p>
+    <div class="modal-actions">
+      <button class="btn ghost" id="modal-cancel">Cancelar</button>
+      <button class="btn danger" id="modal-confirm">Eliminar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const CONFIG = { user: 'ZulRi-04', repo: 'zulri-supermarket', branch: 'main' };
+  let depToken = localStorage.getItem('dep_github_token') || '';
+  let currentUser = localStorage.getItem('dep_session') || null;
+  let products = [];
+  let pendingDelete = null;
+
+  const $ = id => document.getElementById(id);
+  const notify = (msg, type='success') => {
+    const t = document.createElement('div');
+    t.className = 'global-toast ' + type;
+    t.innerHTML = '<span>' + (type==='success'?'✓':'⚠') + '</span><span>' + msg + '</span>';
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 3000);
+  };
+
+  async function sha256(message) {
+    const msgBuffer = new TextEncoder().encode(message);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+    return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  async function apiGet(path) {
+    const res = await fetch('https://api.github.com/repos/' + CONFIG.user + '/' + CONFIG.repo + '/contents/' + path + '?ref=' + CONFIG.branch + '&t=' + Date.now(), { headers: { 'Authorization': 'token ' + depToken } });
+    if (res.status === 404) return null;
+    if (!res.ok) throw new Error('API Error ' + res.status);
+    const data = await res.json();
+    return JSON.parse(decodeURIComponent(escape(atob(data.content))));
+  }
+
+  async function apiPut(path, content, message) {
+    let sha = null;
+    const existing = await fetch('https://api.github.com/repos/' + CONFIG.user + '/' + CONFIG.repo + '/contents/' + path + '?ref=' + CONFIG.branch, { headers: { 'Authorization': 'token ' + depToken } });
+    if (existing.ok) sha = (await existing.json()).sha;
+    const body = { message: message, content: btoa(unescape(encodeURIComponent(JSON.stringify(content, null, 2)))), branch: CONFIG.branch };
+    if (sha) body.sha = sha;
+    const res = await fetch('https://api.github.com/repos/' + CONFIG.user + '/' + CONFIG.repo + '/contents/' + path, {
+      method: 'PUT', headers: { 'Authorization': 'token ' + depToken, 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+    });
+    if (!res.ok) throw new Error('Save failed ' + res.status);
+  }
+
+  async function addLog(action, details) {
+    try {
+      let logs = await apiGet('data/logs.json') || [];
+      logs.unshift({
+        id: Date.now(),
+        date: new Date().toLocaleString('es-CU'),
+        user: currentUser || 'Desconocido',
+        action: action,
+        details: details
+      });
+      if (logs.length > 100) logs = logs.slice(0, 100);
+      await apiPut('data/logs.json', logs, 'Log: ' + action);
+    } catch (e) { console.error('Log error', e); }
+  }
+
+  // === FLUJO DE INICIO ===
+  async function startApp() {
+    if (!depToken) {
+      $('login-screen').hidden = true;
+      $('token-screen').hidden = false;
+      return;
+    }
+
+    // Verificar token válido
+    const tokenRes = await fetch('https://api.github.com/user', { headers: { 'Authorization': 'token ' + depToken } });
+    if (!tokenRes.ok) {
+      localStorage.removeItem('dep_github_token');
+      depToken = '';
+      $('login-screen').hidden = true;
+      $('token-screen').hidden = false;
+      return;
+    }
+
+    if (!currentUser) {
+      $('login-screen').hidden = false;
+      $('token-screen').hidden = true;
+      return;
+    }
+
+    // Verificar si el usuario sigue existiendo
+    try {
+      const users = await apiGet('data/users.json') || [];
+      const userExists = users.find(u => u.username === currentUser);
+      if (!userExists) {
+        localStorage.removeItem('dep_session');
+        currentUser = null;
+        $('login-screen').hidden = true;
+        $('banned-screen').hidden = false;
+        return;
+      }
+      // Sesión válida
+      $('login-screen').hidden = true;
+      $('token-screen').hidden = true;
+      $('app-content').hidden = false;
+      $('session-name').textContent = currentUser;
+      await loadProducts();
+    } catch (e) {
+      notify('Error de conexión', 'error');
+    }
+  }
+
+  // Guardar Token
+  $('btn-save-token').addEventListener('click', async () => {
+    const token = $('dep-token-input').value.trim();
+    if (!token) return notify('Escribe el token', 'error');
+    const res = await fetch('https://api.github.com/user', { headers: { 'Authorization': 'token ' + token } });
+    if (res.ok) {
+      depToken = token;
+      localStorage.setItem('dep_github_token', token);
+      notify('Token guardado');
+      $('token-screen').hidden = true;
+      $('login-screen').hidden = false;
+    } else {
+      notify('Token inválido', 'error');
+    }
+  });
+
+  // Login de usuario
+  $('btn-login').addEventListener('click', async () => {
+    const user = $('login-user').value.trim().toLowerCase();
+    const pass = $('login-pass').value;
+    if (!user || !pass) return notify('Completa los campos', 'error');
+
+    try {
+      const users = await apiGet('data/users.json') || [];
+      const hashedPass = await sha256(pass);
+      const validUser = users.find(u => u.username === user && u.password === hashedPass);
+
+      if (validUser) {
+        currentUser = user;
+        localStorage.setItem('dep_session', user);
+        $('login-screen').hidden = true;
+        $('app-content').hidden = false;
+        $('session-name').textContent = user;
+        notify('Bienvenido, ' + user);
+        await loadProducts();
+      } else {
+        const status = $('login-status');
+        status.textContent = 'Usuario o contraseña incorrectos';
+        status.className = 'status-msg error';
+        status.hidden = false;
+      }
+    } catch (e) {
+      notify('Error de conexión', 'error');
+    }
+  });
+
+  $('btn-logout-banned').addEventListener('click', () => {
+    $('banned-screen').hidden = true;
+    $('login-screen').hidden = false;
+  });
+
+  // === PRODUCTOS ===
+  async function loadProducts() {
+    try {
+      products = await apiGet('data/products.json');
+      if (!products) products = { tienda: {}, productos: [] };
+      renderProducts();
+    } catch (e) { notify('Error cargando productos', 'error'); }
+  }
+
+  function renderProducts() {
+    const list = $('product-list');
+    if (!products.productos || !products.productos.length) { list.innerHTML = '<p class="muted">Sin productos</p>'; return; }
+    list.innerHTML = products.productos.map((p, i) => '<div class="list-item"><div class="list-info"><h4>' + p.nombre + '</h4><p>' + p.precio + ' USD · ' + p.categoria + '</p></div><div class="list-actions"><button class="btn azul btn-small" data-edit="' + i + '">✏️</button><button class="btn danger btn-small" data-del="' + i + '">🗑</button></div></div>').join('');
+    list.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => editProd(parseInt(b.dataset.edit))));
+    list.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => askDeleteProd(parseInt(b.dataset.del))));
+  }
+
+  function editProd(i) {
+    const p = products.productos[i];
+    $('edit-id').value = i;
+    $('p-name').value = p.nombre; $('p-price').value = p.precio;
+    $('p-old-price').value = p.precio_anterior || ''; $('p-cat').value = p.categoria;
+    $('p-avail').value = p.disponible.toString(); $('p-desc').value = p.descripcion || '';
+    $('form-title').textContent = '✏️ Editando: ' + p.nombre;
+    $('btn-cancel-edit').hidden = false;
+    window.scrollTo(0, 0);
+  }
+
+  function askDeleteProd(i) {
+    pendingDelete = i;
+    $('delete-modal-text').textContent = 'Se eliminará "' + products.productos[i].nombre + '".';
+    $('delete-modal').classList.add('show');
+  }
+
+  $('modal-cancel').addEventListener('click', () => $('delete-modal').classList.remove('show'));
+  $('delete-modal').addEventListener('click', e => { if (e.target === $('delete-modal')) $('delete-modal').classList.remove('show'); });
+
+  $('modal-confirm').addEventListener('click', async () => {
+    $('delete-modal').classList.remove('show');
+    if (pendingDelete !== null) {
+      const p = products.productos[pendingDelete];
+      products.productos.splice(pendingDelete, 1);
+      try {
+        await apiPut('data/products.json', products, 'Dependiente eliminó producto');
+        await addLog('Producto Eliminado (Dependiente)', p.nombre + ' - $' + p.precio);
+        notify('Producto eliminado');
+        renderProducts();
+      } catch (e) { notify('Error al eliminar', 'error'); }
+      pendingDelete = null;
+    }
+  });
+
+  $('btn-cancel-edit').addEventListener('click', () => {
+    $('edit-id').value = '';
+    $('form-title').textContent = '➕ Agregar Producto';
+    $('btn-cancel-edit').hidden = true;
+    ['p-name','p-price','p-old-price','p-desc'].forEach(id => $(id).value = '');
+    $('p-cat').value = ''; $('p-avail').value = 'true';
+  });
+
+  $('btn-save-prod').addEventListener('click', async () => {
+    const name = $('p-name').value.trim();
+    const price = parseFloat($('p-price').value);
+    const cat = $('p-cat').value;
+    if (!name || !price || !cat) return notify('Faltan datos obligatorios', 'error');
+
+    const newProd = {
+      id: $('edit-id').value !== '' ? products.productos[$('edit-id').value].id : 'prod-' + Date.now(),
+      nombre: name, precio: price, precio_anterior: parseFloat($('p-old-price').value) || null,
+      categoria: cat, disponible: $('p-avail').value === 'true', descripcion: $('p-desc').value.trim(),
+      foto: $('edit-id').value !== '' ? (products.productos[$('edit-id').value].foto || '') : '',
+      fotos: $('edit-id').value !== '' ? (products.productos[$('edit-id').value].fotos || []) : []
+    };
+
+    const isEdit = $('edit-id').value !== '';
+    if (isEdit) products.productos[$('edit-id').value] = newProd;
+    else products.productos.push(newProd);
+
+    try {
+      await apiPut('data/products.json', products, isEdit ? 'Dependiente editó producto' : 'Dependiente creó producto');
+      await addLog(isEdit ? 'Producto Editado (Dependiente)' : 'Producto Creado (Dependiente)', name + ' - $' + price);
+      notify(isEdit ? 'Producto actualizado' : 'Producto creado');
+      $('btn-cancel-edit').click();
+      renderProducts();
+    } catch (e) { notify('Error al guardar', 'error'); }
+  });
+
+  // Iniciar
+  startApp();
+});
+</script>
+</body>
+</html>
